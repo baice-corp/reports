@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>오늘조달 이용 안내 — (주)파트라</title>
+<style>
+  :root { --navy:#1B2A41; --orange:#E8590C; --orange-l:#FDEBDD; --orange-t:#F7A26B; --gray:#5B6573; --light:#F3F5F8; --ink:#1F2430; --mute:#C9D3E0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#E6E9EE; font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--ink); word-break:keep-all; }
+  .bar { position:sticky; top:0; z-index:10; display:flex; gap:8px; align-items:center; padding:10px 16px; background:#fff; border-bottom:1px solid #d5dae1; }
+  .bar button { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid #c5ccd6; background:#fff; cursor:pointer; }
+  .bar button.on { background:var(--orange); color:#fff; border-color:var(--orange); }
+  .bar .hint { color:var(--gray); font-size:13px; margin-left:8px; }
+  .deck { display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0 48px; }
+  .slide { position:relative; width:1280px; height:720px; background:#fff; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.12); padding:56px 64px 0; }
+  .slide.dark { background:var(--navy); color:#fff; }
+  body.editing [contenteditable="true"] { outline:1px dashed rgba(232,89,12,.55); outline-offset:2px; }
+  body.editing [contenteditable="true"]:focus { outline:2px solid var(--orange); }
+  h1 { margin:0; font-size:36px; font-weight:800; letter-spacing:-0.5px; }
+  .sub { margin-top:10px; font-size:18px; color:var(--gray); }
+  .foot { position:absolute; left:64px; right:64px; bottom:26px; display:flex; justify-content:space-between; font-size:14px; color:var(--gray); }
+  .num { display:inline-flex; width:52px; height:52px; border-radius:50%; background:var(--orange); color:#fff; font-weight:800; font-size:21px; align-items:center; justify-content:center; flex:none; }
+  .num.navy { background:var(--navy); }
+  .card { background:var(--light); border-radius:16px; padding:30px 32px; }
+  .card.hl { background:var(--orange-l); }
+  .card.dk { background:var(--navy); color:#fff; }
+  .muted { color:var(--gray); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+
+  /* 1 표지 */
+  .cover { padding:170px 90px 0; }
+  .cover .kicker { color:var(--orange-t); font-size:21px; }
+  .cover .big { font-size:58px; font-weight:800; margin-top:14px; letter-spacing:-1px; }
+  .cover .desc { color:var(--mute); font-size:22px; margin-top:22px; }
+  .cover .date { position:absolute; left:90px; bottom:76px; color:var(--mute); font-size:18px; }
+
+  /* 2 요약 */
+  .s2 .grid3 { margin-top:60px; }
+  .s2 .card { height:450px; }
+  .s2 .q { font-size:19px; color:var(--gray); margin-top:26px; }
+  .s2 .a { font-size:27px; font-weight:800; margin-top:16px; line-height:1.35; }
+  .s2 .d { font-size:18px; color:var(--gray); margin-top:54px; line-height:1.5; }
+
+  /* 3 분류 기준 */
+  .s3 .wrap { display:grid; grid-template-columns:600px 1fr; gap:64px; margin-top:44px; }
+  .s3 .step { display:flex; gap:22px; align-items:center; padding:22px 28px; margin-bottom:22px; }
+  .s3 .step b { font-size:21px; }
+  .s3 .step div div { font-size:16px; color:var(--gray); margin-top:6px; }
+  .s3 .stat { margin-bottom:34px; }
+  .s3 .stat .n { font-size:88px; font-weight:800; line-height:1; }
+  .s3 .stat .n span { font-size:25px; font-weight:400; color:var(--ink); margin-left:10px; }
+  .s3 .stat p { margin:12px 0 0; font-size:18px; color:var(--gray); line-height:1.5; }
+
+  /* 4 엑셀 */
+  .s4 .flow { display:grid; grid-template-columns:1fr 40px 1fr 40px 1fr; align-items:center; margin-top:50px; }
+  .s4 .card { height:260px; }
+  .s4 .arrow { text-align:center; font-size:40px; color:#B8C0CC; }
+  .s4 .t { font-size:22px; font-weight:800; margin-top:24px; }
+  .s4 .d { font-size:17px; color:var(--gray); margin-top:10px; line-height:1.5; }
+  .s4 .banner { height:auto; margin-top:36px; padding:30px 40px; font-size:20px; }
+  .s4 .banner b { color:var(--orange-t); margin-right:12px; }
+
+  /* 5 이용료 */
+  .s5 .two { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:44px; }
+  .s5 .card { height:440px; padding:36px 40px; }
+  .s5 .lab { font-size:19px; font-weight:800; }
+  .s5 .price { font-size:54px; font-weight:800; margin-top:18px; letter-spacing:-1px; }
+  .s5 .price small { font-size:21px; font-weight:400; margin-left:6px; }
+  .s5 .per { font-size:18px; margin-top:10px; }
+  .s5 ul { margin:34px 0 0; padding-left:22px; font-size:19px; line-height:1.85; }
+  .s5 .opt-t { font-size:20px; font-weight:800; margin-top:34px; }
+  .s5 .opt-d { font-size:18px; color:var(--gray); margin-top:10px; line-height:1.55; }
+
+  /* 6 표 */
+  .s6 table { width:100%; border-collapse:collapse; margin-top:44px; font-size:19px; }
+  .s6 th { background:var(--navy); color:#fff; text-align:left; padding:22px 20px; }
+  .s6 td { padding:22px 20px; border:1px solid #DDE2E8; }
+  .s6 tr:nth-child(odd) td { background:var(--light); }
+  .s6 td:first-child { font-weight:800; width:210px; }
+  .s6 td:last-child { width:280px; }
+
+  /* 7 절차 */
+  .s7 { padding:76px 90px 0; }
+  .s7 h1 { font-size:44px; }
+  .s7 .grid3 { margin-top:64px; gap:48px; }
+  .s7 .num { width:68px; height:68px; font-size:26px; }
+  .s7 .t { font-size:25px; font-weight:800; margin-top:30px; }
+  .s7 .d { font-size:18px; color:var(--mute); margin-top:12px; line-height:1.55; }
+  .s7 .end { position:absolute; left:90px; bottom:76px; color:var(--mute); font-size:18px; }
+
+  .deck { counter-reset:pg; } .slide { counter-increment:pg; } .pg::after { content:counter(pg); }
+
+  /* 맞춤 화면 */
+  .s4b .two { display:grid; grid-template-columns:1fr 470px; gap:40px; margin-top:44px; }
+  .s4b .item { display:flex; gap:20px; align-items:center; padding:22px 28px; margin-bottom:20px; }
+  .s4b .item b { font-size:20px; }
+  .s4b .item div div { font-size:16px; color:var(--gray); margin-top:6px; }
+  .s4b .free { height:418px; padding:38px 40px; }
+  .s4b .free .lab { font-size:19px; font-weight:800; color:var(--orange-t); }
+  .s4b .free .was { font-size:22px; color:var(--mute); margin-top:22px; }
+  .s4b .free .was s { margin-left:8px; }
+  .s4b .free .now { font-size:64px; font-weight:800; margin-top:6px; letter-spacing:-1px; }
+  .s4b .free .why { font-size:18px; color:var(--mute); margin-top:22px; line-height:1.6; }
+  .s6 td { padding:17px 20px; }
+  .s6 th { padding:18px 20px; }
+
+  @page { size:1280px 720px; margin:0; }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .deck { display:block; padding:0; }
+    .slide { box-shadow:none; break-after:page; page-break-after:always; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+    body.editing [contenteditable="true"] { outline:none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="bEdit">수정하기</button>
+  <button id="bPdf">PDF로 저장</button>
+  <button id="bSave">수정본 HTML 저장</button>
+  <button id="bReset">처음 내용으로</button>
+  <span class="hint" id="hint">글자를 눌러 바로 고칠 수 있어요. 고친 내용은 이 브라우저에 자동 저장돼요.</span>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- 1 표지 -->
+<section class="slide dark cover">
+  <div class="kicker">(주)파트라 문의에 대한 답변</div>
+  <div class="big">오늘조달 이용 안내</div>
+  <div class="desc">품명 분류 기준 · 11개 품명 조회와 엑셀 다운로드 · 연간 이용료</div>
+  <div class="date">2026. 12. 7 &nbsp;|&nbsp; 베이스</div>
+</section>
+
+<!-- 2 요약 -->
+<section class="slide s2">
+  <h1>문의하신 세 가지, 먼저 답부터 드립니다</h1>
+  <div class="grid3">
+    <div class="card"><span class="num">1</span>
+      <div class="q">가구 품명 분류 기준</div>
+      <div class="a">물품분류번호<br>세부품명 기준</div>
+      <div class="d">가구 55개 세부품명으로<br>집계합니다</div></div>
+    <div class="card"><span class="num">2</span>
+      <div class="q">11개 품명만 조회·엑셀</div>
+      <div class="a">가능합니다<br>추가 비용 없음</div>
+      <div class="d">파트라 판매 품명만<br>골라 보고 내려받습니다</div></div>
+    <div class="card"><span class="num">3</span>
+      <div class="q">통계 분석 연간 이용료</div>
+      <div class="a">연 900,000원<br>(부가세 별도)</div>
+      <div class="d">월 75,000원<br>통계 분석 기본 포함</div></div>
+  </div>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 분류 기준 -->
+<section class="slide s3">
+  <h1>① 가구 품명 분류 기준</h1>
+  <div class="sub">나라장터에서 쓰는 공식 분류를 그대로 따릅니다</div>
+  <div class="wrap">
+    <div>
+      <div class="card step"><span class="num navy">1</span><div><b>물품분류번호</b><div>조달청 목록정보시스템의 공식 번호</div></div></div>
+      <div class="card step"><span class="num navy">2</span><div><b>세부품명</b><div>예) 작업용의자, 접이식의자, 수강용탁자</div></div></div>
+      <div class="card hl step"><span class="num">3</span><div><b>가구 55개 세부품명</b><div>오늘조달이 집계·비교하는 범위</div></div></div>
+    </div>
+    <div>
+      <div class="stat"><div class="n" style="color:var(--orange)">55<span>개 세부품명</span></div><p>가구 판매 604개사를 같은 기준으로 비교합니다</p></div>
+      <div class="stat"><div class="n" style="color:var(--navy)">11<span>개 품명</span></div><p>이 중 파트라가 판매 중인 품명입니다<br>(작업용의자 · 접이식의자 · 수강용탁자 등)</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 엑셀 -->
+<section class="slide s4">
+  <h1>② 11개 품명만 조회하고 엑셀로 내려받기</h1>
+  <div class="sub">가능합니다 — 기본 이용료 안에서 맞춰 드립니다</div>
+  <div class="flow">
+    <div class="card"><span class="num navy">1</span><div class="t">파트라 품명 지정</div><div class="d">판매 중인 11개 품명을<br>파트라 카테고리로 묶음</div></div>
+    <div class="arrow">›</div>
+    <div class="card"><span class="num navy">2</span><div class="t">카테고리별 조회</div><div class="d">11개 품명의 매출·순위·<br>경쟁사·수요기관을 따로 봄</div></div>
+    <div class="arrow">›</div>
+    <div class="card hl"><span class="num">3</span><div class="t">엑셀 다운로드</div><div class="d">파트라 카테고리만<br>엑셀로 내려받기</div></div>
+  </div>
+  <div class="card dk banner"><b>추가 비용 없음</b>새 데이터 채집·API 연동이 없는 커스텀은 같은 금액입니다</div>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 4-2 맞춤 화면 -->
+<section class="slide s4b">
+  <h1>파트라에 맞춘 화면 구성</h1>
+  <div class="sub">오늘조달 화면을 파트라 상품에 맞게 구성해 드립니다</div>
+  <div class="two">
+    <div>
+      <div class="card item"><span class="num navy">1</span><div><b>파트라 품명 중심 화면</b><div>판매 중인 11개 품명 실적을 먼저 보도록 구성</div></div></div>
+      <div class="card item"><span class="num navy">2</span><div><b>주력 품목 경쟁 비교</b><div>작업용의자·접이식의자 등 주력 품목의 순위·경쟁사</div></div></div>
+      <div class="card item"><span class="num navy">3</span><div><b>자주 보는 지표 배치</b><div>파트라가 자주 확인하는 숫자를 한 화면에</div></div></div>
+    </div>
+    <div class="card dk free">
+      <div class="lab">처음 세팅 비용</div>
+      <div class="was">정상가<s>약 1,100,000원</s></div>
+      <div class="now">무료</div>
+      <div class="why">파트라는 솔루션 사용 거래처로<br>처음 세팅 비용을 무료로 제공해 드립니다</div>
+    </div>
+  </div>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 이용료 -->
+<section class="slide s5">
+  <h1>③ 연간 이용료</h1>
+  <div class="sub">모든 금액은 부가세 별도입니다</div>
+  <div class="two">
+    <div class="card dk">
+      <div class="lab" style="color:var(--orange-t)">기본 이용료</div>
+      <div class="price">900,000<small style="color:var(--mute)">원 / 연</small></div>
+      <div class="per" style="color:var(--mute)">월 75,000원 · 연 단위 계약</div>
+      <ul><li>오늘조달 조달 통계 분석 전체</li><li>파트라 11개 품명 카테고리 조회</li><li>파트라 카테고리 엑셀 다운로드</li></ul>
+    </div>
+    <div class="card hl">
+      <div class="lab" style="color:var(--orange)">선택 옵션</div>
+      <div class="price" style="font-size:46px">+ 월 약 28,000<small class="muted">원</small></div>
+      <div class="per muted">연 약 336,000원</div>
+      <div class="opt-t">입찰정보 맞춤 채집</div>
+      <div class="opt-d">나라장터 입찰공고 가운데<br>파트라 상품에 맞는 공고만 골라 드립니다</div>
+    </div>
+  </div>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 범위 표 -->
+<section class="slide s6">
+  <h1>커스텀 범위와 금액</h1>
+  <div class="sub">어디까지 같은 금액인지 한눈에 정리했습니다</div>
+  <table>
+    <tr><th>구분</th><th>내용</th><th>금액 (부가세 별도)</th></tr>
+    <tr><td>기본</td><td>오늘조달 조달 통계 분석 (매출·순위·경쟁사·수요기관)</td><td>연 900,000원</td></tr>
+    <tr><td>커스텀 (같은 금액)</td><td>파트라 11개 품명 카테고리 조회 · 엑셀 다운로드</td><td>추가 비용 없음</td></tr>
+    <tr><td>맞춤 화면 구성</td><td>파트라에 맞춘 오늘조달 화면 구성 (처음 세팅)</td><td><s style="color:var(--gray)">약 1,100,000원</s> → <b style="color:var(--orange)">무료</b></td></tr>
+    <tr><td>선택 옵션</td><td>입찰정보를 파트라 상품에 맞게 채집</td><td>월 약 28,000원 추가</td></tr>
+    <tr><td>별도 협의</td><td>새로운 데이터 채집 · 특정 API 연동이 필요한 경우</td><td>요청 내용에 따라 견적</td></tr>
+  </table>
+  <div class="foot"><span>베이스 · 오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 절차 -->
+<section class="slide dark s7">
+  <h1>이렇게 진행합니다</h1>
+  <div class="sub" style="color:var(--orange-t);font-size:22px;margin-top:16px">요청하시면 며칠 안에 바로 이용을 시작할 수 있습니다</div>
+  <div class="grid3">
+    <div><span class="num">1</span><div class="t">이용 범위 확정</div><div class="d">기본만 쓸지, 입찰정보<br>맞춤 채집 옵션을 더할지</div></div>
+    <div><span class="num">2</span><div class="t">연 단위 계약</div><div class="d">연 900,000원<br>(옵션 시 추가, 부가세 별도)</div></div>
+    <div><span class="num">3</span><div class="t">파트라 맞춤 설정</div><div class="d">11개 품명 카테고리·맞춤 화면 구성<br>(처음 세팅 비용 무료)</div></div>
+  </div>
+  <div class="end">궁금하신 점은 편하게 말씀해 주세요. &nbsp;베이스</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  const KEY = 'patra-g2b-pricing-v2';
+  const deck = document.getElementById('deck');
+  const original = deck.innerHTML;
+  const saved = localStorage.getItem(KEY);
+  if (saved) deck.innerHTML = saved;
+
+  let editing = false;
+  const bEdit = document.getElementById('bEdit');
+  function setEdit(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    bEdit.classList.toggle('on', on);
+    bEdit.textContent = on ? '수정 끝내기' : '수정하기';
+    deck.querySelectorAll('.slide').forEach(s => s.setAttribute('contenteditable', on ? 'true' : 'false'));
+  }
+  bEdit.onclick = () => setEdit(!editing);
+  deck.addEventListener('input', () => {
+    const c = deck.cloneNode(true);
+    c.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable'));
+    localStorage.setItem(KEY, c.innerHTML);
+  });
+
+  document.getElementById('bPdf').onclick = () => {
+    const t = document.title; document.title = '파트라_오늘조달_이용안내';
+    const was = editing; setEdit(false);
+    window.print();
+    document.title = t; if (was) setEdit(true);
+  };
+
+  document.getElementById('bSave').onclick = () => {
+    const was = editing; setEdit(false);
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    if (was) setEdit(true);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+    a.download = '파트라_오늘조달_이용안내_수정본.html';
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  document.getElementById('bReset').onclick = () => {
+    if (!confirm('고친 내용을 지우고 처음 내용으로 돌아갈까요?')) return;
+    localStorage.removeItem(KEY); deck.innerHTML = original; setEdit(false);
+  };
+})();
+</script>
+</body>
+</html>
