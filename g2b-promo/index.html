@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년간의 조달 데이터를 학습한 AI가 우리 회사 조달 전략을 세웁니다. 하루 2,500원.">
-<meta name="build" content="20261208062630">
-<script>(function(){var b='20261208062630';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==b&&location.search.indexOf('v='+m[1])<0){location.replace(location.pathname+'?v='+m[1]+location.hash);}}).catch(function(){});})();</script>
+<meta name="build" content="20261208063341">
+<script>(function(){var b='20261208063341';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==b&&location.search.indexOf('v='+m[1])<0){location.replace(location.pathname+'?v='+m[1]+location.hash);}}).catch(function(){});})();</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘조달 — 우리 회사 조달 성적표">
 <meta property="og:description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년 조달 데이터를 학습한 AI가 전략을 세웁니다.">
@@ -169,6 +169,41 @@
   .bars div { transform:scaleY(0); transition:transform 1s cubic-bezier(.2,.8,.2,1); }
   .slide.show .bars div { transform:scaleY(1); }
 
+  @media (max-width:700px){
+    #bPlay { display:none; }
+    #tapHint { white-space:normal; width:calc(100% - 32px); text-align:center; bottom:18px; }
+    .bar { padding:8px 12px; }
+    .deck { gap:12px; padding:10px 0 90px; }
+    .sw { width:100%!important; height:auto!important; scroll-margin-top:52px; }
+    .sw .slide { width:100%; height:auto; min-height:calc(100svh - 64px); transform:none!important; padding:34px 20px 60px; display:flex; flex-direction:column; justify-content:center; }
+    .slide::before { background:radial-gradient(420px 320px at 90% 5%, rgba(255,107,26,.18), transparent 60%); }
+    h1 br, .s1 .q br { display:none; }
+    .kick { font-size:14px; } h1 { font-size:27px; letter-spacing:-.5px; margin-top:10px; } .sub { font-size:15px; }
+    .foot { left:20px; right:20px; bottom:16px; font-size:11px; gap:12px; } .src { font-size:11px; }
+    .s1 .kick { font-size:16px; } .s1 .giant { font-size:108px; letter-spacing:-4px; } .s1 .giant small { font-size:38px; margin-left:6px; } .s1 .q { font-size:23px; margin-top:22px; line-height:1.4; }
+    .stats, .trend, .pains, .menus { grid-template-columns:1fr; gap:12px; margin-top:22px; }
+    .stat, .tcard, .pain, .menu { height:auto; padding:20px 22px; }
+    .stat .n { font-size:50px; } .stat .n small { font-size:19px; } .stat .l { font-size:15px; margin-top:6px; }
+    .s3 .wrap { grid-template-columns:1fr; gap:34px; margin-top:44px; }
+    .bars { height:220px; gap:5px; } .bars div span { font-size:10px; top:-19px; } .bars div b { font-size:10px; bottom:-21px; }
+    .pie .n { font-size:70px; letter-spacing:-2px; } .pie .l { font-size:15px; }
+    .tcard .k { font-size:15px; } .tcard .ft { margin-top:8px; } .tcard .ft b { font-size:30px; } .tcard .ft span { font-size:13px; width:38px; } .tcard .arr { margin-left:54px; font-size:16px; } .tcard .chg { font-size:15px; margin-top:10px; }
+    .s3b .msg { font-size:17px; margin-top:18px; line-height:1.5; }
+    .s4b h1 { font-size:26px; }
+    .ai { grid-template-columns:1fr; gap:12px; margin-top:22px; }
+    .ai .data { height:auto; padding:22px; } .ai .data .k { font-size:14px; } .ai .data .big { font-size:50px; margin-top:12px; } .ai .data .big small { font-size:20px; } .ai .data .l { font-size:14px; margin-top:12px; }
+    .ai .step { height:auto; padding:14px 16px; gap:14px; } .ai .step .no { width:48px; height:48px; font-size:14px; } .ai .step b { font-size:17px; } .ai .step p { font-size:13px; }
+    .pain .no { font-size:13px; } .pain .t { font-size:19px; margin-top:8px; } .pain .ex { margin-top:16px; padding-top:14px; } .pain .ex .big { font-size:32px; } .pain .ex .d { font-size:13px; }
+    .s5 h1 { font-size:26px; } .s5 .wrap { grid-template-columns:1fr; gap:22px; margin-top:18px; }
+    .mock { padding:16px; } .mock .top { font-size:12px; } .mock .head { font-size:18px; margin:6px 0 12px; } .mock .row { gap:10px; } .mock .tile { padding:12px 14px; } .mock .tile .k { font-size:12px; } .mock .tile .v { font-size:22px; } .mock .tile .v small { font-size:12px; } .mock .alert { font-size:13px; padding:12px 14px; } .mock .cap { font-size:11px; }
+    .s5 ul { margin-top:6px; } .s5 li { font-size:16px; margin-bottom:14px; padding-left:34px; } .s5 li::before { width:24px; height:24px; font-size:13px; } .s5 li span { font-size:13px; }
+    .menu .ic { width:44px; height:44px; font-size:22px; border-radius:12px; } .menu .t { font-size:20px; margin-top:14px; } .menu .q { font-size:15px; margin-top:8px; } .menu .d { font-size:13px; margin-top:8px; }
+    .s7 .price { gap:12px; margin-top:14px; } .s7 .price .day { font-size:70px; letter-spacing:-3px; } .s7 .price .day small { font-size:28px; }
+    .s7 .detail { font-size:15px; margin-top:16px; } .s7 .chips { gap:8px; margin-top:18px; } .s7 .chip { font-size:13px; padding:8px 14px; }
+    .s7 .opt { flex-wrap:wrap; gap:10px; padding:14px 16px; width:auto; margin-top:18px; } .s7 .opt b { font-size:16px; } .s7 .opt p { font-size:13px; } .s7 .opt .op { font-size:18px; margin-left:0; }
+    .s8 h1 { font-size:34px; } .s8 .sub { font-size:16px; } .s8 .box { flex-wrap:wrap; font-size:16px; padding:16px 18px; gap:6px 12px; margin-top:28px; }
+  }
+
   /* 발표 모드 */
   body.present { background:#000; overflow:hidden; }
   body.present .bar { display:none; }
@@ -205,7 +240,7 @@
 <!-- 2 경쟁 규모 -->
 <section class="slide">
   <div class="kick rise">같은 시장, 같은 품목</div>
-  <h1 class="rise d1"><em>607개</em> 회사가 같은 무대에서<br>매일 경쟁하고 있습니다</h1>
+  <h1 class="rise d1"><em>607개</em> 회사가 같은 무대에서 <br>매일 경쟁하고 있습니다</h1>
   <div class="stats">
     <div class="stat hot rise d2"><div class="n"><span class="cnt" data-to="607">607</span><small>곳</small></div><div class="l">2025년 가구를 납품한<br>조달 업체</div></div>
     <div class="stat rise d3"><div class="n"><span class="cnt" data-to="55">55</span><small>개</small></div><div class="l">경쟁하는<br>가구 세부품명</div></div>
@@ -270,7 +305,7 @@
 <!-- 4-2 AI 전략 -->
 <section class="slide s4b">
   <div class="kick rise">조달 전략, 이제 데이터로 세웁니다</div>
-  <h1 class="rise d1"><em>6년간의 조달 데이터를 학습한 AI</em>가<br>우리 회사 전략 계획을 도출합니다</h1>
+  <h1 class="rise d1"><em>6년간의 조달 데이터를 학습한 AI</em>가 <br>우리 회사 전략 계획을 도출합니다</h1>
   <div class="ai">
     <div class="data rise d2">
       <div class="k">AI가 학습한 데이터</div>
@@ -291,7 +326,7 @@
   <div class="kick rise">오늘조달</div>
   <div class="wrap">
     <div>
-      <h1 class="rise d1">매일 아침,<br><em>우리 회사 조달 성적표</em>가<br>도착합니다</h1>
+      <h1 class="rise d1">매일 아침, <br><em>우리 회사 조달 성적표</em>가 <br>도착합니다</h1>
       <ul class="rise d2">
         <li>어제 들어온 주문과 오늘 순위<span>600여 곳 중 몇 위인지, 지난주보다 올랐는지</span></li>
         <li>경쟁사가 가져간 우리 고객<span>어느 기관이, 어떤 품목을, 누구에게 샀는지</span></li>
@@ -319,10 +354,10 @@
   <div class="kick rise">보고서를 만들 필요가 없습니다</div>
   <h1 class="rise d1">사장님이 궁금한 질문마다 <em>화면이 하나씩</em></h1>
   <div class="menus">
-    <div class="menu rise d1"><div class="ic">1</div><div class="t">홈</div><div class="q">"어제 얼마 팔았지?<br>순위는?"</div><div class="d">어제 주문·순위·눈여겨볼 변화를 첫 화면에</div></div>
-    <div class="menu rise d2"><div class="ic">2</div><div class="t">인사이트</div><div class="q">"우리 강점·약점이<br>뭐지?"</div><div class="d">데이터로 찾은 강점과 약점, 해 볼 만한 일</div></div>
-    <div class="menu rise d3"><div class="ic">3</div><div class="t">영업 기회</div><div class="q">"다음엔 뭘<br>팔아야 하지?"</div><div class="d">우리 고객이 다른 데서 사는 품목과 금액</div></div>
-    <div class="menu rise d4"><div class="ic">4</div><div class="t">경쟁사</div><div class="q">"누가 우리 자리를<br>가져갔지?"</div><div class="d">품목별 순위와 내 앞뒤 업체, 새로 등록된 모델</div></div>
+    <div class="menu rise d1"><div class="ic">1</div><div class="t">홈</div><div class="q">"어제 얼마 팔았지? <br>순위는?"</div><div class="d">어제 주문·순위·눈여겨볼 변화를 첫 화면에</div></div>
+    <div class="menu rise d2"><div class="ic">2</div><div class="t">인사이트</div><div class="q">"우리 강점·약점이 <br>뭐지?"</div><div class="d">데이터로 찾은 강점과 약점, 해 볼 만한 일</div></div>
+    <div class="menu rise d3"><div class="ic">3</div><div class="t">영업 기회</div><div class="q">"다음엔 뭘 <br>팔아야 하지?"</div><div class="d">우리 고객이 다른 데서 사는 품목과 금액</div></div>
+    <div class="menu rise d4"><div class="ic">4</div><div class="t">경쟁사</div><div class="q">"누가 우리 자리를 <br>가져갔지?"</div><div class="d">품목별 순위와 내 앞뒤 업체, 새로 등록된 모델</div></div>
   </div>
   <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
 </section>
@@ -342,7 +377,7 @@
 <!-- 8 CTA -->
 <section class="slide s8">
   <div class="kick rise">지금 확인해 보세요</div>
-  <h1 class="rise d1">우리 회사 성적표,<br>먼저 보여 드릴게요</h1>
+  <h1 class="rise d1">우리 회사 성적표, <br>먼저 보여 드릴게요</h1>
   <div class="sub rise d2">사업자등록번호만 알려 주시면 우리 회사 화면을 바로 만들어 보여 드립니다</div>
   <div class="box rise d3">베이스 &nbsp;·&nbsp; ysg@baice.co.kr &nbsp;·&nbsp; 010.3688.7680</div>
   <div class="foot"><span>오늘조달 · 베이스</span><span class="pg"></span></div>
@@ -389,7 +424,9 @@
   function setEdit(){}
   // 휴대폰·작은 화면: 폭에 맞춰 줄임 (감싸는 칸 크기를 줄이고 장은 scale)
   slides().forEach(x=>{ const w=document.createElement('div'); w.className='sw'; x.parentNode.insertBefore(w,x); w.appendChild(x); });
-  function fitW(){ if(document.body.classList.contains('present')) return; const z=Math.min(1,(innerWidth-16)/1280);
+  function fitW(){ if(document.body.classList.contains('present')) return;
+    if(innerWidth<=700){ slides().forEach(x=>{ x.style.transform=''; x.parentNode.style.width=''; x.parentNode.style.height=''; }); return; }
+    const z=Math.min(1,(innerWidth-16)/1280);
     slides().forEach(x=>{ x.style.transformOrigin='top left'; x.style.transform=z<1?'scale('+z+')':''; x.parentNode.style.width=(1280*z)+'px'; x.parentNode.style.height=(720*z)+'px'; }); }
   addEventListener('resize',fitW); fitW();
   const _present=present; present=function(on){ if(on) slides().forEach(x=>x.style.transformOrigin=''); _present(on); if(!on) fitW(); };
@@ -402,7 +439,7 @@
   const vsrc=i=>'voice/'+String(i+1).padStart(2,'0')+'.wav';
   function mark(i){ slides().forEach((x,j)=>x.classList.toggle('speaking',j===i)); }
   function play(i){ idx=i; clearTimeout(nextT); au.src=vsrc(i); au.play().catch(()=>{}); mark(i); new Audio().src=vsrc(i+1); }
-  function scrollTo(i){ lock=Date.now()+1400; slides()[i].parentNode.scrollIntoView({behavior:'smooth',block:'center'}); }
+  function scrollTo(i){ lock=Date.now()+1400; slides()[i].parentNode.scrollIntoView({behavior:'smooth',block:innerWidth<=700?'start':'center'}); }
   function visible(){ let best=0,bv=-1; slides().forEach((x,j)=>{ const r=x.getBoundingClientRect(); const v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0); if(v>bv){bv=v;best=j;} }); return best; }
   function stopS(){ snd=false; au.pause(); clearTimeout(nextT); idx=-1; mark(-1); bS.textContent='🔊 소리 켜고 보기'; bS.classList.remove('on'); }
   function startS(){ snd=true; bS.textContent='■ 소리 끄기'; bS.classList.add('on'); const v=isP()?cur:(scrollY<40?0:visible()); if(!isP()) scrollTo(v); play(v); }
