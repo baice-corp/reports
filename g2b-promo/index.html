@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년간의 조달 데이터를 학습한 AI가 우리 회사 조달 전략을 세웁니다. 하루 2,500원.">
-<meta name="build" content="20261208062229">
-<script>(function(){var b='20261208062229';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==b&&location.search.indexOf('v='+m[1])<0){location.replace(location.pathname+'?v='+m[1]+location.hash);}}).catch(function(){});})();</script>
+<meta name="build" content="20261208062630">
+<script>(function(){var b='20261208062630';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==b&&location.search.indexOf('v='+m[1])<0){location.replace(location.pathname+'?v='+m[1]+location.hash);}}).catch(function(){});})();</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘조달 — 우리 회사 조달 성적표">
 <meta property="og:description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년 조달 데이터를 학습한 AI가 전략을 세웁니다.">
@@ -23,6 +23,11 @@
   @media (max-width:700px){ .bar .hint { display:none; } }
   #bSound { background:#FF6B1A; border-color:#FF6B1A; color:#fff; font-weight:700; }
   #bSound.on { background:#1d2433; border-color:#1d2433; }
+  #tapHint { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:50; pointer-events:none; background:#FF6B1A; color:#fff; font-weight:700; font-size:16px; padding:14px 22px; border-radius:999px; box-shadow:0 8px 30px rgba(0,0,0,.45); white-space:nowrap; animation:tapPulse 1.6s ease-in-out infinite; }
+  #tapHint[hidden] { display:none; }
+  @keyframes tapPulse { 0%,100% { opacity:1; transform:translateX(-50%) scale(1); } 50% { opacity:.85; transform:translateX(-50%) scale(1.05); } }
+  @media (max-width:420px){ #tapHint { font-size:14px; padding:12px 18px; } }
+  body.present #tapHint { display:none; }
   .sw .slide.speaking { box-shadow:0 0 0 3px #FF6B1A, 0 10px 40px rgba(255,107,26,.25); }
   .bar .hint { color:#667; font-size:13px; margin-left:8px; }
   .deck { display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0 48px; }
@@ -185,6 +190,7 @@
 </head>
 <body>
 <div class="bar"><b class="brand">오늘조달</b><button id="bSound">🔊 소리 켜고 보기</button><button id="bPlay">▶ 전체 화면</button><span class="hint">→ / 스페이스로 넘기고 Esc로 나와요</span></div>
+<div id="tapHint" hidden>🔊 화면을 한 번 누르면 아나운서가 읽어 드려요</div>
 
 <main class="deck" id="deck">
 
@@ -404,6 +410,13 @@
   au.onended=()=>{ if(!snd) return; nextT=setTimeout(()=>{ const n=idx+1; if(n>=slides().length){ stopS(); return; } if(isP()) go(n); else { scrollTo(n); play(n); } },800); };
   addEventListener('scroll',()=>{ if(!snd||isP()) return; clearTimeout(st); st=setTimeout(()=>{ if(!snd||isP()) return; const v=visible(); if(v!==idx) play(v); },Math.max(400,lock-Date.now()+150)); },{passive:true});
   const _go=go; go=function(i){ _go(i); if(snd && cur!==idx) play(cur); };
+
+  // 처음 들어오면 소리 바로 시작 시도. 브라우저가 막으면 안내를 띄우고, 화면을 처음 누르거나 키를 칠 때 시작
+  const tap=document.getElementById('tapHint'); const EV=['mousedown','pointerup','touchend','keydown']; let busy=false;
+  function tryS(){ startS(); return au.play().then(()=>true,()=>{ stopS(); return false; }); }
+  function off(){ tap.hidden=true; EV.forEach(t=>removeEventListener(t,onFirst,true)); }
+  function onFirst(e){ const t=e.target; if(t&&t.closest&&t.closest('#bSound')){ off(); return; } if(busy) return; busy=true; tryS().then(ok=>{ busy=false; if(ok) off(); }); }
+  if(location.hash!=='#static') tryS().then(ok=>{ if(!ok){ tap.hidden=false; EV.forEach(t=>addEventListener(t,onFirst,true)); } });
 })();
 </script>
 </body>
