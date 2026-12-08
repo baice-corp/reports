@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년간의 조달 데이터를 학습한 AI가 우리 회사 조달 전략을 세웁니다. 하루 2,500원.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘조달 — 우리 회사 조달 성적표">
+<meta property="og:description" content="연 1조 원 나라장터 가구 시장, 우리 회사 몫은? 6년 조달 데이터를 학습한 AI가 전략을 세웁니다.">
+<meta property="og:image" content="https://baice-corp.github.io/reports/g2b-promo/og.png">
+<meta property="og:url" content="https://baice-corp.github.io/reports/g2b-promo/">
+<title>오늘조달 — 우리 회사 조달 성적표</title>
+<style>
+  :root { --bg:#0E1420; --bg2:#172133; --card:#1E2A3F; --or:#FF6B1A; --or2:#FFB37A; --mute:#9AA8BC; --line:#2A3850; --white:#fff; --ok:#3DDC97; --bad:#FF5A5F; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#05080E; font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--white); word-break:keep-all; }
+  .bar { position:sticky; top:0; z-index:20; display:flex; gap:8px; align-items:center; padding:10px 16px; background:#fff; color:#222; border-bottom:1px solid #ddd; }
+  .bar button { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid #c5ccd6; background:#fff; cursor:pointer; }
+  .bar button.on { background:var(--or); color:#fff; border-color:var(--or); }
+  .bar .brand { color:#FF6B1A; font-size:16px; margin-right:6px; }
+  @media (max-width:700px){ .bar .hint { display:none; } }
+  .bar .hint { color:#667; font-size:13px; margin-left:8px; }
+  .deck { display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0 48px; }
+  .slide { position:relative; width:1280px; height:720px; background:var(--bg); overflow:hidden; padding:64px 80px 0; }
+  .slide::before { content:""; position:absolute; inset:0; background:radial-gradient(900px 500px at 85% 10%, rgba(255,107,26,.16), transparent 60%); pointer-events:none; }
+  .slide > * { position:relative; }
+  body.editing [contenteditable="true"] { outline:1px dashed rgba(255,107,26,.6); outline-offset:2px; }
+  .kick { font-size:20px; color:var(--or2); font-weight:700; letter-spacing:.5px; }
+  h1 { margin:14px 0 0; font-size:48px; font-weight:800; line-height:1.25; letter-spacing:-1px; }
+  h1 em { font-style:normal; color:var(--or); }
+  .sub { margin-top:16px; font-size:21px; color:var(--mute); line-height:1.55; }
+  .foot { position:absolute; left:80px; right:80px; bottom:28px; display:flex; justify-content:space-between; font-size:14px; color:#5E6C82; }
+  .sw { flex:none; }
+  body.present .sw { width:auto!important; height:auto!important; }
+  .deck { counter-reset:pg; } .slide { counter-increment:pg; } .pg::after { content:counter(pg); }
+  .src { font-size:14px; color:#5E6C82; }
+
+  /* 1 훅 */
+  .s1 { display:flex; flex-direction:column; justify-content:center; padding-top:0; }
+  .s1 .kick { font-size:24px; }
+  .s1 .giant { font-size:190px; font-weight:900; letter-spacing:-6px; line-height:1; margin-top:10px; background:linear-gradient(90deg,#fff 0%,#FFD2B0 60%,var(--or) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .s1 .giant small { font-size:70px; letter-spacing:-2px; margin-left:12px; }
+  .s1 .q { font-size:40px; font-weight:800; margin-top:36px; }
+  .s1 .q em { font-style:normal; color:var(--or); }
+
+  /* 2 세 숫자 */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:64px; }
+  .stat { background:var(--card); border-radius:20px; padding:40px 36px; height:300px; }
+  .stat .n { font-size:84px; font-weight:900; letter-spacing:-2px; color:var(--white); }
+  .stat .n small { font-size:28px; margin-left:6px; color:var(--mute); font-weight:700; }
+  .stat .l { font-size:22px; color:var(--mute); margin-top:18px; line-height:1.5; }
+  .stat.hot .n { color:var(--or); }
+
+  /* 3 상위 10 */
+  .s3 .wrap { display:grid; grid-template-columns:1fr 360px; gap:56px; margin-top:40px; align-items:end; }
+  .bars { display:flex; align-items:flex-end; gap:14px; height:400px; border-bottom:2px solid var(--line); }
+  .bars div { flex:1; background:linear-gradient(180deg,var(--or),#B8420A); border-radius:8px 8px 0 0; position:relative; transform-origin:bottom; }
+  .bars div span { position:absolute; top:-30px; left:50%; transform:translateX(-50%); font-size:15px; color:var(--mute); white-space:nowrap; }
+  .bars div b { position:absolute; bottom:-34px; left:50%; transform:translateX(-50%); font-size:15px; color:var(--mute); font-weight:400; white-space:nowrap; }
+  .pie { text-align:left; }
+  .pie .n { font-size:120px; font-weight:900; color:var(--or); letter-spacing:-4px; line-height:1; }
+  .pie .l { font-size:22px; color:var(--mute); margin-top:12px; line-height:1.55; }
+  .pie .l b { color:#fff; }
+
+  /* 3-2 추세 */
+  .trend { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:46px; }
+  .tcard { background:var(--card); border-radius:20px; padding:30px 34px; height:300px; }
+  .tcard.hot { background:linear-gradient(160deg,#3A2416,#1E2A3F); border:1px solid rgba(255,107,26,.45); }
+  .tcard .k { font-size:20px; color:var(--mute); font-weight:700; }
+  .tcard .ft { display:flex; align-items:baseline; gap:16px; margin-top:12px; }
+  .tcard .ft span { font-size:17px; color:#5E6C82; width:46px; }
+  .tcard .ft b { font-size:40px; font-weight:900; letter-spacing:-1px; }
+  .tcard .ft b.or { color:var(--or); }
+  .tcard .arr { font-size:22px; color:#5E6C82; margin:2px 0 0 62px; line-height:1; }
+  .tcard .chg { margin-top:14px; display:inline-block; font-size:20px; font-weight:800; padding:6px 14px; border-radius:999px; background:rgba(61,220,151,.15); color:var(--ok); }
+  .tcard .chg.bad { background:rgba(255,90,95,.15); color:var(--bad); }
+  .s3b .msg { margin-top:34px; font-size:26px; color:var(--mute); }
+  .s3b .msg b { color:#fff; }
+
+  /* 4-2 AI 전략 */
+  .s4b h1 { font-size:44px; }
+  .ai { display:grid; grid-template-columns:420px 1fr; gap:36px; margin-top:40px; }
+  .ai .data { background:linear-gradient(160deg,#FF6B1A,#B8420A); border-radius:22px; padding:34px 34px; height:380px; }
+  .ai .data .k { font-size:19px; color:#FFE4D1; font-weight:700; }
+  .ai .data .big { font-size:72px; font-weight:900; letter-spacing:-2px; margin-top:26px; line-height:1; }
+  .ai .data .big small { font-size:28px; margin-left:6px; }
+  .ai .data .l { font-size:19px; color:#FFE4D1; margin-top:26px; line-height:1.7; }
+  .ai .data .l b { color:#fff; }
+  .ai .steps { display:flex; flex-direction:column; gap:18px; }
+  .ai .step { display:flex; gap:24px; align-items:center; background:var(--card); border-radius:18px; padding:22px 28px; height:114px; }
+  .ai .step .no { flex:none; width:76px; height:76px; border-radius:50%; border:2px solid var(--or); color:var(--or); font-size:20px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .ai .step b { font-size:24px; }
+  .ai .step p { margin:6px 0 0; font-size:17px; color:var(--mute); line-height:1.5; }
+
+  /* 4 아픈 숫자 */
+  .pains { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:52px; }
+  .pain { background:var(--card); border-radius:20px; padding:36px 34px; height:400px; display:flex; flex-direction:column; }
+  .pain .no { font-size:18px; color:var(--or2); font-weight:800; }
+  .pain .t { font-size:27px; font-weight:800; margin-top:14px; line-height:1.4; }
+  .pain .ex { margin-top:auto; border-top:1px solid var(--line); padding-top:22px; }
+  .pain .ex .big { white-space:nowrap; font-size:46px; font-weight:900; color:var(--or); letter-spacing:-1px; }
+  .pain .ex .d { font-size:17px; color:var(--mute); margin-top:6px; line-height:1.5; }
+
+  /* 5 화면 */
+  .s5 h1 { font-size:42px; }
+  .s5 .wrap { display:grid; grid-template-columns:1fr 540px; gap:56px; margin-top:20px; align-items:center; }
+  .mock { background:#0B111B; border:1px solid var(--line); border-radius:18px; padding:26px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .mock .top { font-size:15px; color:var(--mute); }
+  .mock .head { font-size:26px; font-weight:800; margin:8px 0 20px; }
+  .mock .head em { font-style:normal; color:var(--or); }
+  .mock .row { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .mock .tile { background:var(--card); border-radius:12px; padding:16px 18px; }
+  .mock .tile .k { font-size:14px; color:var(--mute); }
+  .mock .tile .v { font-size:30px; font-weight:800; margin-top:6px; }
+  .mock .tile .v small { font-size:15px; color:var(--mute); font-weight:400; margin-left:4px; }
+  .mock .alert { margin-top:14px; background:rgba(255,107,26,.12); border:1px solid rgba(255,107,26,.4); border-radius:12px; padding:14px 18px; font-size:16px; line-height:1.5; color:#FFD9BF; }
+  .mock .cap { font-size:13px; color:#5E6C82; margin-top:12px; text-align:right; }
+  .s5 ul { list-style:none; padding:0; margin:34px 0 0; }
+  .s5 li { font-size:22px; margin-bottom:22px; padding-left:40px; position:relative; line-height:1.45; }
+  .s5 li::before { content:"✓"; position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:var(--or); color:#fff; font-size:16px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .s5 li span { color:var(--mute); font-size:18px; display:block; }
+
+  /* 6 메뉴 4칸 */
+  .menus { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:52px; }
+  .menu { background:var(--card); border-radius:20px; padding:32px 28px; height:380px; }
+  .menu .ic { width:60px; height:60px; border-radius:16px; background:rgba(255,107,26,.15); color:var(--or); font-size:30px; display:flex; align-items:center; justify-content:center; font-weight:900; }
+  .menu .t { font-size:26px; font-weight:800; margin-top:26px; }
+  .menu .q { font-size:19px; color:var(--or2); margin-top:12px; line-height:1.45; }
+  .menu .d { font-size:17px; color:var(--mute); margin-top:16px; line-height:1.55; }
+
+  /* 7 가격 */
+  .s7 { display:flex; flex-direction:column; justify-content:center; padding-top:0; }
+  .s7 .price { display:flex; align-items:baseline; gap:24px; margin-top:22px; }
+  .s7 .price .day { font-size:130px; font-weight:900; letter-spacing:-5px; color:var(--or); line-height:1; }
+  .s7 .price .day small { font-size:54px; letter-spacing:-1px; margin-left:8px; color:#fff; }
+  .s7 .detail { font-size:22px; color:var(--mute); margin-top:22px; line-height:1.6; }
+  .s7 .detail b { color:#fff; }
+  .s7 .chips { display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+  .s7 .chip { background:var(--card); border-radius:999px; padding:12px 22px; font-size:18px; color:#E3E9F2; }
+
+  .s7 .opt { margin-top:28px; display:flex; align-items:center; gap:22px; background:rgba(255,107,26,.1); border:1px solid rgba(255,107,26,.45); border-radius:18px; padding:18px 26px; width:fit-content; }
+  .s7 .opt .tag { background:var(--or); color:#fff; font-weight:800; font-size:16px; padding:6px 12px; border-radius:8px; }
+  .s7 .opt b { font-size:21px; }
+  .s7 .opt p { margin:4px 0 0; font-size:16px; color:var(--mute); }
+  .s7 .opt .op { font-size:24px; font-weight:900; color:var(--or2); margin-left:24px; white-space:nowrap; }
+  /* 8 CTA */
+  .s8 { display:flex; flex-direction:column; justify-content:center; padding-top:0; background:linear-gradient(135deg,#FF6B1A 0%,#C8410A 100%); }
+  .s8::before { display:none; }
+  .s8 .kick { color:#FFE4D1; }
+  .s8 h1 { font-size:64px; }
+  .s8 .sub { color:#FFE4D1; font-size:26px; }
+  .s8 .box { margin-top:48px; display:inline-flex; gap:18px; align-items:center; background:rgba(0,0,0,.22); border-radius:18px; padding:22px 30px; font-size:24px; font-weight:700; width:fit-content; }
+  .s8 .foot { color:#FFE4D1; }
+
+  /* 등장 효과 */
+  .slide .rise { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .slide.show .rise { opacity:1; transform:none; }
+  .slide.show .rise.d1 { transition-delay:.25s; } .slide.show .rise.d2 { transition-delay:.5s; } .slide.show .rise.d3 { transition-delay:.75s; } .slide.show .rise.d4 { transition-delay:1s; }
+  .bars div { transform:scaleY(0); transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+  .slide.show .bars div { transform:scaleY(1); }
+
+  /* 발표 모드 */
+  body.present { background:#000; overflow:hidden; }
+  body.present .bar { display:none; }
+  body.present .deck { padding:0; gap:0; display:block; }
+  body.present .slide { position:fixed; left:50%; top:50%; transform-origin:center; visibility:hidden; }
+  body.present .slide.cur { visibility:visible; }
+
+  @page { size:1280px 720px; margin:0; }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .deck { display:block; padding:0; }
+    .slide { break-after:page; page-break-after:always; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .slide:last-child { break-after:auto; }
+    .slide .rise { opacity:1; transform:none; }
+    .bars div { transform:none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><b class="brand">오늘조달</b><button id="bPlay">▶ 전체 화면으로 보기</button><span class="hint">→ / 스페이스로 넘기고 Esc로 나와요</span></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 훅 -->
+<section class="slide s1">
+  <div class="kick rise">해마다 나라장터에서 팔리는 가구</div>
+  <div class="giant rise d1"><small style="margin:0 14px 0 0">연</small>1조<small>원</small></div>
+  <div class="q rise d2">이 중 <em>우리 회사 몫</em>, 지금 바로 답할 수 있나요?</div>
+  <div class="foot"><span class="src">나라장터 종합쇼핑몰 가구 55개 세부품명 납품요구 · 2021~2025년 해마다 8,600억~9,200억 원</span><span class="pg"></span></div>
+</section>
+
+<!-- 2 경쟁 규모 -->
+<section class="slide">
+  <div class="kick rise">같은 시장, 같은 품목</div>
+  <h1 class="rise d1"><em>607개</em> 회사가 같은 무대에서<br>매일 경쟁하고 있습니다</h1>
+  <div class="stats">
+    <div class="stat hot rise d2"><div class="n"><span class="cnt" data-to="607">607</span><small>곳</small></div><div class="l">2025년 가구를 납품한<br>조달 업체</div></div>
+    <div class="stat rise d3"><div class="n"><span class="cnt" data-to="55">55</span><small>개</small></div><div class="l">경쟁하는<br>가구 세부품명</div></div>
+    <div class="stat rise d4"><div class="n"><span class="cnt" data-to="211230">211,230</span><small>건</small></div><div class="l">2025년 한 해<br>주문(납품요구)</div></div>
+  </div>
+  <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 쏠림 -->
+<section class="slide s3">
+  <div class="kick rise">시장은 이미 기울어 있습니다</div>
+  <h1 class="rise d1">상위 10곳이 <em>3분의 1</em>을 가져갑니다</h1>
+  <div class="wrap">
+    <div class="bars">
+      <div style="height:100%"><span>611억</span><b>1위</b></div>
+      <div style="height:62%"><span>377억</span><b>2위</b></div>
+      <div style="height:57%"><span>351억</span><b>3위</b></div>
+      <div style="height:45%"><span>273억</span><b>4위</b></div>
+      <div style="height:41%"><span>253억</span><b>5위</b></div>
+      <div style="height:36%"><span>222억</span><b>6위</b></div>
+      <div style="height:32%"><span>196억</span><b>7위</b></div>
+      <div style="height:29%"><span>176억</span><b>8위</b></div>
+      <div style="height:28%"><span>170억</span><b>9위</b></div>
+      <div style="height:25%"><span>152억</span><b>10위</b></div>
+    </div>
+    <div class="pie rise d2">
+      <div class="n">32%</div>
+      <div class="l">상위 10곳이 2,781억 원<br><b>나머지 597곳</b>이 남은 68%를<br>나눠 갖습니다</div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">2025년(1~12월) 가구 55개 세부품명 업체별 매출</span><span class="pg"></span></div>
+</section>
+
+<!-- 3-2 파이는 줄고 경쟁은 늘고 -->
+<section class="slide s3b">
+  <div class="kick rise">6년 동안 무슨 일이 있었나</div>
+  <h1 class="rise d1">시장은 <em>줄고</em>, 경쟁자는 <em>늘었습니다</em></h1>
+  <div class="trend">
+    <div class="tcard rise d2"><div class="k">연간 시장 규모</div><div class="ft"><span>2021</span><b>9,195억</b></div><div class="arr">↓</div><div class="ft"><span>2025</span><b class="or">8,606억</b></div><div class="chg bad">−6%</div></div>
+    <div class="tcard rise d3"><div class="k">참여 업체 수</div><div class="ft"><span>2021</span><b>534곳</b></div><div class="arr">↑</div><div class="ft"><span>2025</span><b class="or">607곳</b></div><div class="chg">+14%</div></div>
+    <div class="tcard hot rise d4"><div class="k">한 곳당 평균 매출</div><div class="ft"><span>2021</span><b>17.2억</b></div><div class="arr">↓</div><div class="ft"><span>2025</span><b class="or">14.2억</b></div><div class="chg bad">−18%</div></div>
+  </div>
+  <div class="msg rise d4">같은 방식으로는 매년 덜 팔게 됩니다. <b>조달도 전략이 필요합니다.</b></div>
+  <div class="foot"><span class="src">나라장터 종합쇼핑몰 가구 55개 세부품명, 연간(1~12월) 납품요구 기준</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 모르면 놓치는 숫자 -->
+<section class="slide">
+  <div class="kick rise">그런데, 이 숫자를 알고 계신가요?</div>
+  <h1 class="rise d1">모르면 매일 <em>놓치는</em> 숫자 3가지</h1>
+  <div class="pains">
+    <div class="pain rise d2"><div class="no">01</div><div class="t">우리 고객 기관이<br>경쟁사에서 산 금액</div>
+      <div class="ex"><div class="big">매출의 5배</div><div class="d">우리 고객이 같은 품목을<br>경쟁사에서 산 금액이 이만큼이라면?</div></div></div>
+    <div class="pain rise d3"><div class="no">02</div><div class="t">등록만 해 두고<br>3년간 안 팔린 상품</div>
+      <div class="ex"><div class="big">10개 중 5개</div><div class="d">등록 상품 가운데 3년 동안<br>주문이 한 건도 없는 상품이 절반이라면?</div></div></div>
+    <div class="pain rise d4"><div class="no">03</div><div class="t">작년보다 떨어진 순위,<br>그 이유</div>
+      <div class="ex"><div class="big">18위 → 35위</div><div class="d">1년 사이 순위가 이렇게 떨어졌다면?<br>어디서 빠졌는지가 보여야 대응합니다</div></div></div>
+  </div>
+  <div class="foot"><span class="src">※ 이해를 돕기 위한 예시 숫자입니다</span><span class="pg"></span></div>
+</section>
+
+<!-- 4-2 AI 전략 -->
+<section class="slide s4b">
+  <div class="kick rise">조달 전략, 이제 데이터로 세웁니다</div>
+  <h1 class="rise d1"><em>6년간의 조달 데이터를 학습한 AI</em>가<br>우리 회사 전략 계획을 도출합니다</h1>
+  <div class="ai">
+    <div class="data rise d2">
+      <div class="k">AI가 학습한 데이터</div>
+      <div class="big"><span class="cnt" data-to="52698">52,698</span><small>억 원</small></div>
+      <div class="l">2021.1~2026.12.7 · 주문 <b>133만 건</b><br>가구 55개 품목 · 해마다 530~610개 업체</div>
+    </div>
+    <div class="steps">
+      <div class="step rise d2"><span class="no">진단</span><div><b>어디서 빠졌나</b><p>떨어진 품목·기관·시기를 6년 흐름과 비교해 찾아냅니다</p></div></div>
+      <div class="step rise d3"><span class="no">기회</span><div><b>어디를 노릴까</b><p>우리 고객이 경쟁사에서 사는 품목, 아직 안 들어간 수요기관</p></div></div>
+      <div class="step rise d4"><span class="no">계획</span><div><b>무엇을, 언제 할까</b><p>등록할 품목 · 먼저 찾아갈 기관 · 시기별 실행 계획</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 성적표 화면 -->
+<section class="slide s5">
+  <div class="kick rise">오늘조달</div>
+  <div class="wrap">
+    <div>
+      <h1 class="rise d1">매일 아침,<br><em>우리 회사 조달 성적표</em>가<br>도착합니다</h1>
+      <ul class="rise d2">
+        <li>어제 들어온 주문과 오늘 순위<span>600여 곳 중 몇 위인지, 지난주보다 올랐는지</span></li>
+        <li>경쟁사가 가져간 우리 고객<span>어느 기관이, 어떤 품목을, 누구에게 샀는지</span></li>
+        <li>다음에 팔 품목<span>우리 고객이 함께 사는데 우리가 없는 품목</span></li>
+      </ul>
+    </div>
+    <div class="mock rise d3">
+      <div class="top">우리 회사 · 데이터 기준 어제</div>
+      <div class="head">어제 주문 <em>12건</em>이 들어왔고, 순위는 <em>42위</em>예요</div>
+      <div class="row">
+        <div class="tile"><div class="k">어제 주문</div><div class="v">2,480<small>만 원</small></div></div>
+        <div class="tile"><div class="k">내 순위</div><div class="v">42<small>위 / 607곳</small></div></div>
+        <div class="tile"><div class="k">올해 매출</div><div class="v">38.6<small>억 원</small></div></div>
+        <div class="tile"><div class="k">시장 점유율</div><div class="v">0.45<small>%</small></div></div>
+      </div>
+      <div class="alert">⚠ 올해 매출의 58%를 낸 계약에서 새 주문이 끊겼어요. 다음 계약을 준비할 때예요.</div>
+      <div class="cap">화면 예시 · 숫자는 예시입니다</div>
+    </div>
+  </div>
+  <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 메뉴 -->
+<section class="slide">
+  <div class="kick rise">보고서를 만들 필요가 없습니다</div>
+  <h1 class="rise d1">사장님이 궁금한 질문마다 <em>화면이 하나씩</em></h1>
+  <div class="menus">
+    <div class="menu rise d1"><div class="ic">1</div><div class="t">홈</div><div class="q">"어제 얼마 팔았지?<br>순위는?"</div><div class="d">어제 주문·순위·눈여겨볼 변화를 첫 화면에</div></div>
+    <div class="menu rise d2"><div class="ic">2</div><div class="t">인사이트</div><div class="q">"우리 강점·약점이<br>뭐지?"</div><div class="d">데이터로 찾은 강점과 약점, 해 볼 만한 일</div></div>
+    <div class="menu rise d3"><div class="ic">3</div><div class="t">영업 기회</div><div class="q">"다음엔 뭘<br>팔아야 하지?"</div><div class="d">우리 고객이 다른 데서 사는 품목과 금액</div></div>
+    <div class="menu rise d4"><div class="ic">4</div><div class="t">경쟁사</div><div class="q">"누가 우리 자리를<br>가져갔지?"</div><div class="d">품목별 순위와 내 앞뒤 업체, 새로 등록된 모델</div></div>
+  </div>
+  <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 가격 -->
+<section class="slide s7">
+  <div class="kick rise">우리 회사 조달 전략팀, 이용료는</div>
+  <div class="price rise d1"><span class="day">하루 2,500<small>원</small></span></div>
+  <div class="detail rise d2">조달은 감이 아니라 <b>전략</b>입니다. 커피 한 잔 값으로 전략팀을 두세요.<br>매일 아침 성적표에, <b>6년간의 조달 데이터를 학습한 AI</b>가 세운 전략 계획까지.<br><b>연 900,000원</b> (월 75,000원 · 부가세 별도)</div>
+  <div class="chips rise d3">
+    <span class="chip">매일 아침 성적표</span><span class="chip">AI 전략 계획</span><span class="chip">6년 실적 비교</span><span class="chip">우리 품목만 엑셀 다운로드</span><span class="chip">우리 회사에 맞춘 화면</span>
+  </div>
+  <div class="opt rise d4"><span class="tag">옵션</span><div><b>우리 회사에 맞춘 나라장터 입찰정보</b><p>우리 상품에 맞는 입찰공고만 골라 받아 보세요</p></div><div class="op">+ 월 약 28,000원</div></div>
+  <div class="foot"><span>오늘조달</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 CTA -->
+<section class="slide s8">
+  <div class="kick rise">지금 확인해 보세요</div>
+  <h1 class="rise d1">우리 회사 성적표,<br>먼저 보여 드릴게요</h1>
+  <div class="sub rise d2">사업자등록번호만 알려 주시면 우리 회사 화면을 바로 만들어 보여 드립니다</div>
+  <div class="box rise d3">베이스 &nbsp;·&nbsp; ysg@baice.co.kr &nbsp;·&nbsp; 010.3688.7680</div>
+  <div class="foot"><span>오늘조달 · 베이스</span><span class="pg"></span></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  const KEY='g2b-promo-v4';
+  const deck=document.getElementById('deck');
+  const original=deck.innerHTML;
+  
+  const slides=()=>[...deck.querySelectorAll('.slide')];
+
+  // 숫자 올라가는 효과
+  function countUp(sl){
+    sl.querySelectorAll('.cnt').forEach(el=>{
+      const to=+el.dataset.to; if(!to) return; const t0=performance.now(), dur=1400;
+      const step=now=>{ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e).toLocaleString('ko-KR'); if(p<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  function show(sl){ sl.classList.remove('show'); void sl.offsetWidth; sl.classList.add('show'); countUp(sl); }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !document.body.classList.contains('present') && !e.target.classList.contains('show')) show(e.target); }),{threshold:.5});
+  const watch=()=>slides().forEach(s=>io.observe(s)); watch();
+  if(location.hash==='#static') slides().forEach(s=>s.classList.add('show'));
+  const sh=location.hash.match(/^#shot(\d+)$/); if(sh){ document.body.classList.add('present'); const ss=slides(); ss.forEach((x,j)=>{x.classList.toggle('cur',j===+sh[1]-1); x.classList.add('show');}); const sc=Math.min(innerWidth/1280,innerHeight/720); ss.forEach(x=>x.style.transform='translate(-50%,-50%) scale('+sc+')'); }
+
+  // 발표 모드
+  let cur=0;
+  function fit(){ const s=Math.min(innerWidth/1280, innerHeight/720); slides().forEach(x=>x.style.transform=document.body.classList.contains('present')?`translate(-50%,-50%) scale(${s})`:''); }
+  function go(i){ const ss=slides(); cur=Math.max(0,Math.min(ss.length-1,i)); ss.forEach((x,j)=>x.classList.toggle('cur',j===cur)); show(ss[cur]); }
+  let present=function(on){ document.body.classList.toggle('present',on); if(on){ setEdit(false); document.documentElement.requestFullscreen?.().catch(()=>{}); go(0);} else { if(document.fullscreenElement) document.exitFullscreen(); slides().forEach(x=>x.classList.remove('cur')); } fit(); }
+  document.getElementById('bPlay').onclick=()=>present(true);
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{ if(!document.body.classList.contains('present')) return;
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); go(cur+1); }
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); go(cur-1); }
+    else if(e.key==='Escape') present(false); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && document.body.classList.contains('present')) present(false); });
+  deck.addEventListener('click',()=>{ if(document.body.classList.contains('present')) go(cur+1); });
+
+  function setEdit(){}
+  // 휴대폰·작은 화면: 폭에 맞춰 줄임 (감싸는 칸 크기를 줄이고 장은 scale)
+  slides().forEach(x=>{ const w=document.createElement('div'); w.className='sw'; x.parentNode.insertBefore(w,x); w.appendChild(x); });
+  function fitW(){ if(document.body.classList.contains('present')) return; const z=Math.min(1,(innerWidth-16)/1280);
+    slides().forEach(x=>{ x.style.transformOrigin='top left'; x.style.transform=z<1?'scale('+z+')':''; x.parentNode.style.width=(1280*z)+'px'; x.parentNode.style.height=(720*z)+'px'; }); }
+  addEventListener('resize',fitW); fitW();
+  const _present=present; present=function(on){ if(on) slides().forEach(x=>x.style.transformOrigin=''); _present(on); if(!on) fitW(); };
+})();
+</script>
+</body>
+</html>
