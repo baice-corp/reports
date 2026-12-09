@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>크로바가구 2027 조달 전략</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 결과 레포트 공통 교정지형 칼럼. 색은 아연도금 강판의 청회색 + 하락·경고에 녹(rust) 주황. */
+:root{
+  --paper:#f7f8f9; --sheet:#ffffff; --ink:#14191d; --ink-2:#47525b; --muted:#7c868e;
+  --rule:#e0e4e7; --rule-2:#c7cdd2;
+  --steel:#2f5d7c; --steel-soft:#c9d8e3; --rust:#b5532a; --rust-soft:#f1d9cd; --ok:#2e7d55;
+  --f-body:"IBM Plex Sans KR","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111518; --sheet:#181d21; --ink:#e9edf0; --ink-2:#bcc5cc; --muted:#87919a;
+    --rule:#262d33; --rule-2:#36404a;
+    --steel:#6c9cc0; --steel-soft:#2a4152; --rust:#e07b4f; --rust-soft:#4a2c1f; --ok:#56b083;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111518; --sheet:#181d21; --ink:#e9edf0; --ink-2:#bcc5cc; --muted:#87919a;
+  --rule:#262d33; --rule-2:#36404a;
+  --steel:#6c9cc0; --steel-soft:#2a4152; --rust:#e07b4f; --rust-soft:#4a2c1f; --ok:#56b083;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 80px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+
+.masthead{position:relative;padding:36px 32px;display:flex;flex-direction:column;gap:14px}
+.crop{position:absolute;width:22px;height:22px;border-color:var(--ink-2);border-style:solid;border-width:0}
+.crop.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
+.crop.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
+.crop.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.crop.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.masthead h1{font-size:clamp(26px,4.6vw,40px);font-weight:700;letter-spacing:-.01em}
+.masthead .lede{font-size:17px;color:var(--ink-2);max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.fig{padding:20px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--rule)}
+.fig:last-child{border-right:0}
+.fig .v{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.fig .v small{font-size:15px;font-weight:500;color:var(--ink-2);margin-left:3px;font-family:var(--f-body)}
+.fig .k{font-size:13px;color:var(--ink-2)}
+.fig .s{font-size:12px;color:var(--muted)}
+.fig.bad .v{color:var(--rust)}
+
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.sec-head h2{font-size:22px;font-weight:700}
+.sec-head p{color:var(--ink-2)}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}
+.panel h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.panel .cap{font-size:13px;color:var(--muted);margin-bottom:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* 연도 막대 */
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:220px;padding-top:24px}
+.yr{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.yr .bar{width:70%;max-width:64px;background:var(--steel);border-radius:3px 3px 0 0}
+.yr .bar.cur{background:var(--steel-soft);border:2px dashed var(--steel);border-bottom:0}
+.yr .amt{font-family:var(--f-mono);font-size:13px;font-weight:500}
+.yr-axis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;border-top:1px solid var(--rule-2);padding-top:8px;text-align:center;font-size:13px}
+.yr-axis span{display:flex;flex-direction:column}
+.yr-axis b{font-weight:500}
+.yr-axis i{font-style:normal;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+
+/* 월 막대 */
+.months{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;align-items:end;height:170px;padding-top:22px}
+.mo{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.mo .bar{width:80%;background:var(--steel-soft);border-radius:2px 2px 0 0}
+.mo.hi .bar{background:var(--steel)}
+.mo .amt{font-family:var(--f-mono);font-size:11px;color:var(--ink-2)}
+.mo-axis{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;border-top:1px solid var(--rule-2);padding-top:6px;text-align:center;font-size:12px;color:var(--ink-2)}
+.mo-axis i{display:block;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* 가로 막대 */
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:110px 1fr 88px;gap:10px;align-items:center;font-size:13.5px}
+.hb .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .track{height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.hb .fill{height:100%;background:var(--steel)}
+.hb .fill.rust{background:var(--rust)}
+.hb .fill.soft{background:var(--steel-soft)}
+.hb .val{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.hb.me .lab{font-weight:700}
+.hb.me .fill{background:var(--rust)}
+
+.stack{display:flex;height:26px;border-radius:3px;overflow:hidden;margin:6px 0 10px}
+.stack span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;border-bottom-color:var(--rule-2)}
+td.r,th.r{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;font-weight:500;white-space:nowrap}
+.tag.up{background:var(--rust-soft);color:var(--rust)}
+.tag.down{background:var(--steel-soft);color:var(--steel)}
+
+.callout{border-left:3px solid var(--rust);padding:4px 0 4px 16px;color:var(--ink-2);max-width:72ch}
+.callout b{color:var(--ink)}
+
+.tasks{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule-2)}
+.task{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.task .no{font-family:var(--f-mono);font-size:22px;font-weight:500;color:var(--steel)}
+.task h3{font-size:17px;margin-bottom:6px}
+.task .when{font-size:12px;color:var(--rust);font-weight:500;letter-spacing:.04em}
+.task .why{font-size:14px;color:var(--ink-2)}
+.task ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:720px){
+  .task{grid-template-columns:36px minmax(0,1fr)}
+  .task .do{grid-column:2}
+  .hb{grid-template-columns:84px 1fr 76px}
+  .months .amt{display:none}
+  .masthead{padding:28px 18px}
+}
+.appendix{font-size:13.5px;color:var(--ink-2)}
+.appendix ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+/* 6개년 히트맵 */
+.heat td.c{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:12.5px;padding:8px 8px}
+.heat td.c[data-v]{background:color-mix(in srgb,var(--steel) calc(var(--p) * 1%),var(--sheet))}
+.heat td.c.dark{color:var(--sheet)}
+.heat td.c.zero{color:var(--muted)}
+.heat th.c{text-align:right}
+.heat td.lab{white-space:nowrap;font-weight:500}
+.heat tr.total td{border-top:1px solid var(--rule-2);font-weight:700}
+.delta{font-family:var(--f-mono);font-size:12.5px}
+.delta.neg{color:var(--rust)}
+.delta.pos{color:var(--ok)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini h3{font-size:15px}
+table.heat{table-layout:fixed}
+.heat th,.heat td.c{text-align:center !important}
+.heat th:not(.c){text-align:left !important}
+.heat th:first-child{width:110px}
+.mini p{font-size:14px;color:var(--ink-2)}
+.mini .big{font-family:var(--f-mono);font-size:26px;font-weight:700;letter-spacing:-.02em}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.task,.figures,.masthead,tr,.callout{break-inside:avoid}.sec-head,h2,h3{break-after:avoid}}
+
+.lv{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;font-weight:500;white-space:nowrap;vertical-align:1px}
+.lv.f{background:var(--steel-soft);color:var(--steel)}
+.lv.e{background:#e6efe9;color:var(--ok)}
+.lv.a{background:var(--rust-soft);color:var(--rust)}
+:root[data-theme="dark"] .lv.e{background:#1f3a2c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lv.e{background:#1f3a2c}}
+.src{font-size:12px;color:var(--muted)} .src a,.appendix a{color:var(--steel)}
+.sum{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sum li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15.5px}
+.sum li b{font-family:var(--f-mono);color:var(--steel)}
+.split2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:15px}
+.card .big{font-family:var(--f-mono);font-size:24px;font-weight:700;color:var(--rust);line-height:1.1}
+.card .why{font-size:13.5px;color:var(--ink-2)}
+.card .who{font-size:13px;border-top:1px solid var(--rule);padding-top:8px}
+.bar2{display:flex;height:12px;border-radius:2px;overflow:hidden;background:var(--rule)}
+.bar2 span{display:block;height:100%}
+.bm{background:var(--steel-soft)} .bc{background:var(--rust)}
+.yrrow{display:grid;grid-template-columns:96px 1fr 1fr 70px;gap:10px;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.yrrow .half{display:flex;align-items:center;height:16px}
+.yrrow .neg{justify-content:flex-end}
+.yrrow .half span{display:block;height:100%;border-radius:2px}
+.yrrow .v{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.yrhead{font-size:12px;color:var(--muted)}
+.yrhead span:nth-child(2){text-align:right}
+.pol td{font-size:13.5px}
+.pol td:first-child{font-weight:500}
+.pol .num{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:2px solid var(--steel)}
+.tl>div{padding:14px 14px 4px 0;border-right:1px solid var(--rule);padding-left:14px}
+.tl>div:last-child{border-right:0}
+.tl h3{font-size:14px;color:var(--steel)}
+.tl ul{margin:8px 0 0;padding-left:16px;font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+details{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:0 18px}
+details>summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:15px;list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:14px}
+details .inner{display:flex;flex-direction:column;gap:16px;padding-bottom:18px}
+.risk{display:grid;gap:8px;margin:0;padding-left:18px;font-size:14.5px}
+</style>
+<style>
+@page{size:A4;margin:14mm 13mm 14mm}
+@media print{
+/* PDF 출력용: A4 세로, 밝은 테마 고정, 색 유지, 블록이 페이지 사이에서 잘리지 않게 */
+
+:root{--paper:#ffffff}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{padding:0 !important;font-size:13px;line-height:1.65}
+.wrap{max-width:none;gap:30px}
+.masthead{padding:22px 24px;gap:10px}
+.masthead h1{font-size:27px}
+.masthead .lede{font-size:13.5px;max-width:none}
+.figures{grid-template-columns:repeat(5,1fr)}
+.fig{padding:10px 10px}
+.fig .v{font-size:22px}
+.fig .v small{font-size:12px}
+.fig .k{font-size:11.5px}
+.fig .s{font-size:10.5px}
+.sec-head{max-width:none}
+.sec-head h2{font-size:19px}
+.panel{padding:14px 16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.split{grid-template-columns:repeat(3,1fr)}
+table{font-size:11.5px;min-width:0 !important}
+th,td{padding:6px 7px}
+.heat td.c{font-size:11px;padding:6px 5px}
+.task{grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:14px 0}
+.task h3{font-size:15px}
+.task ul,.task .why{font-size:12.5px}
+.panel,.task,.figures,.masthead,tr,.note,.sec-head,.callout{break-inside:avoid}
+.sec-head,h2,h3{break-after:avoid}
+a{color:inherit;text-decoration:none}
+td.r,th.r{white-space:nowrap}
+/* 칸 정렬: 숫자 열 폭을 고르게, 히트맵 가운데 정렬 */
+.heat th:first-child{width:92px}
+.heat th:nth-child(2):not(.c){width:150px}
+.panel > .tbl-wrap > table:not(.heat){table-layout:auto}
+.fig .s{white-space:nowrap}
+.mini h3{font-size:13.5px}
+.mini p{font-size:12.5px}
+.mini .big{font-size:22px}
+
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <div class="eyebrow">2027 조달 전략 · 주식회사 크로바가구 · 나라장터 6년 실적과 2027년 확정 정책 근거</div>
+  <h1>사물함에서 빠진 51억 중 34억은 시장 축소, 17억은 신흥 업체에 내준 몫입니다</h1>
+  <ul class="sum">
+    <li><b>1</b><span><b style="font-family:inherit;color:inherit">왜 빠졌나:</b> 6년간 시장 축소로 −27억, 점유율 변화로 +17억입니다. 사물함 하나에서 51억이 빠졌는데, 34억은 시장 축소, 17억은 청송퍼니처·투템·위노스·샵플러스·다우퍼니처에 점유율을 내준 몫입니다.</span></li>
+    <li><b>2</b><span><b style="font-family:inherit;color:inherit">2027년 기회:</b> 확정된 예산 중 크로바와 바로 이어지는 것은 세 가지입니다. 학교 노후시설 1조(책걸상 명시), 경기 과학실 개선(크로바 1위 품목), 중앙부처 세종 이전 27개 기관(사무가구)입니다.</span></li>
+    <li><b>3</b><span><b style="font-family:inherit;color:inherit">준비할 것:</b> 12월에 단가와 등록 상품을 정리하고, 상반기에 약품장·학생용책상·교실용걸상을 등록하며 과학실 품목은 우수제품을 신청합니다. 하반기 1조 집행에 맞춰 학교 영업을 합니다.</span></li>
+  </ul>
+  <div class="meta">
+    <span>실적: 나라장터 종합쇼핑몰 납품요구, 가구 55개 세부품명, 2021-01-01~2026-12-08</span>
+    <span>분석 화면: 오늘조달</span>
+    <span>정책: 2026-12-09 기준 공식 발표·보도</span>
+    <span>작성일 2026-12-09</span><span><a href="clover-strategy-2027.pdf" download="크로바가구_2027_조달전략.pdf">PDF 내려받기</a></span>
+  </div>
+</header>
+
+<div class="figures">
+  <div class="fig"><span class="k">2026 매출 · 순위</span><span class="v">204.5<small>억</small></span><span class="s">604곳 중 6위 · 같은 기간 +18%</span></div>
+  <div class="fig bad"><span class="k">6년 시장 축소 효과</span><span class="v">−27<small>억</small></span><span class="s">사물함 시장 925→487억</span></div>
+  <div class="fig"><span class="k">6년 점유율 효과</span><span class="v">+17<small>억</small></span><span class="s">캐비닛·실험대·진열장 상승</span></div>
+  <div class="fig bad"><span class="k">12/31 계약 종료</span><span class="v">523<small>개</small></span><span class="s">3년간 판매 없는 상품</span></div>
+</div>
+
+<!-- 1 -->
+<section>
+  <div class="sec-head">
+    <div class="eyebrow">1 · 빠진 매출은 왜 빠졌나</div>
+    <h2>나쁜 해 셋 중 둘은 경쟁에서, 2025년은 시장에서 빠졌습니다</h2>
+    <p>해마다 매출 변화를 '시장이 커지거나 줄어서 생긴 몫'과 '크로바 점유율이 바뀌어서 생긴 몫'으로 나눴습니다 <span class="lv e">추정</span>.</p>
+  </div>
+  <div class="panel">
+    <div class="yrrow yrhead"><span>기간</span><span style="text-align:right">← 줄어든 몫</span><span>늘어난 몫 →</span><span class="v">매출 변화</span></div>
+    <div class="yrrow"><span>2021→2022</span>
+  <span class="half neg"><span class="bc" style="width:57%"></span></span>
+  <span class="half"><span class="bm" style="width:6%"></span></span>
+  <span class="v">−16.6억</span></div><div class="yrrow"><span>2022→2023</span>
+  <span class="half neg"></span>
+  <span class="half"><span class="bm" style="width:3%"></span><span class="bc" style="width:97%"></span></span>
+  <span class="v">+30.4억</span></div><div class="yrrow"><span>2023→2024</span>
+  <span class="half neg"><span class="bc" style="width:56%"></span></span>
+  <span class="half"><span class="bm" style="width:41%"></span></span>
+  <span class="v">−4.3억</span></div><div class="yrrow"><span>2024→2025</span>
+  <span class="half neg"><span class="bm" style="width:62%"></span><span class="bc" style="width:31%"></span></span>
+  <span class="half"></span>
+  <span class="v">−26.6억</span></div><div class="yrrow"><span>2025→2026*</span>
+  <span class="half neg"><span class="bm" style="width:60%"></span></span>
+  <span class="half"><span class="bc" style="width:82%"></span></span>
+  <span class="v">+9억</span></div>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--steel-soft)"></i>시장 크기 변화</span><span><i style="background:var(--rust)"></i>점유율 변화(경쟁)</span></div>
+    <p class="note">주요 19개 품목(매출의 약 90%)으로 나눈 값이라 막대 합이 매출 변화와 조금 다릅니다. * 2026년은 12/8까지라 시장 축소 몫이 실제보다 크게 나옵니다.</p>
+  </div>
+
+  <div class="split2">
+    <div class="card">
+      <h3>사물함 2021→2026</h3>
+      <div class="big">−51억</div>
+      <div class="bar2"><span class="bm" style="width:66%"></span><span class="bc" style="width:34%"></span></div>
+      <p class="why">시장 축소 −34억 · 점유 −17억. 시장이 47% 줄었고, 같은 시기 학생용책상(−69%)·교실용걸상(−68%)도 함께 줄었습니다 <span class="lv f">확인</span>.</p>
+      <p class="who"><b>가져간 곳</b> 청송퍼니처 0.7→16억, 투템 16→19억, 샵플러스 0.3→8억, 다우퍼니처 0→6억. 위노스·아모스는 1·2위를 지켰습니다.</p>
+    </div>
+    <div class="card">
+      <h3>2025년 한 해 −27억</h3>
+      <div class="big">−27억</div>
+      <div class="bar2"><span class="bm" style="width:67%"></span><span class="bc" style="width:33%"></span></div>
+      <p class="why">시장 −17억 · 경쟁 −8억. 같은 해 교육청 교육환경개선 사업비가 5.5조에서 3.8조로 30.8% 줄었습니다 <span class="lv f">확인</span>. 시장 전체도 9,241억에서 8,606억으로 7% 줄었습니다 <span class="lv f">확인</span>.</p>
+      <p class="who"><b>가져간 곳</b> 사물함: 위노스 60→66억, 청송 11→20억, 한성넥스 18→24억. 캐비닛: 위노스 41→52억, 청송 7→18억, 다우 2→8억.</p>
+    </div>
+    <div class="card">
+      <h3>칠판보조장 2022 · 커진 시장을 놓침</h3>
+      <div class="big">−11억</div>
+      <div class="bar2"><span class="bc" style="width:100%"></span></div>
+      <p class="why">시장이 189억에서 357억으로 두 배가 됐는데, 크로바는 15억에서 17억으로만 늘어 점유율이 7.9%에서 4.8%로 떨어졌습니다. 점유율을 지켰다면 약 11억이 더 들어왔을 것입니다 <span class="lv e">추정</span>.</p>
+      <p class="who"><b>가져간 곳</b> 우드그린 14→26억, 샵플러스 8→16억, 포머스 5→14억, 내일퍼렉스 4→10억.</p>
+    </div>
+    <div class="card">
+      <h3>침대 · 군 숙소 수요를 놓침</h3>
+      <div class="big">−8억</div>
+      <div class="bar2"><span class="bc" style="width:100%"></span></div>
+      <p class="why">시장은 163억에서 170억으로 그대로인데, 크로바는 10억에서 2억으로 줄어 점유율이 6.1%에서 1.2%가 됐습니다 <span class="lv f">확인</span>.</p>
+      <p class="who"><b>가져간 곳</b> 아모스 11→26억, 한성넥스 7→14억, 다우퍼니처 0→6억, 우드메탈 2→7억.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>새로 커진 경쟁자 세 곳</h3>
+    <div class="cap">크로바 주력 품목에서 점유율을 가져간 업체 · 전체 순위(2021→2026)</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>업체</th><th class="r">순위</th><th>크로바와 겹치는 품목(2021→2026, 억)</th><th>읽을 점</th></tr></thead>
+      <tbody>
+        <tr><td><b>청송퍼니처</b></td><td class="r">167→13위</td><td>사물함 0.7→16 · 캐비닛 0.8→16 · 책상 0.6→12</td><td>크로바 수납 품목과 정면으로 겹칩니다. 성장 이유는 확인하지 못했습니다 <span class="lv a">가정</span>.</td></tr>
+        <tr><td><b>다우퍼니처</b><br><span class="src">사회적협동조합</span></td><td class="r">없음→12위</td><td>작업용의자 16 · 캐비닛 10 · 책상 10 · 칠판보조장 8 · 침대 6 · 사물함 6 (2024년부터)</td><td>2026년 127억입니다. 사회연대경제기업 공공기관 우선구매 제도가 2028년 시행 예정이라 더 커질 수 있습니다 <span class="lv a">가정</span>.</td></tr>
+        <tr><td><b>위노스</b></td><td class="r">4→2위</td><td>실험대 8→18 · 실험기구진열장 8→15 · 사물함 1위</td><td>크로바의 실험실 계열을 가장 빠르게 따라오고 있습니다.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="sec-head">
+    <div class="eyebrow">2 · 2027년 이후 정책과 준비할 것</div>
+    <h2>확정 예산 중 크로바 매출로 바로 이어지는 것은 세 가지입니다</h2>
+    <p>정책마다 확정된 숫자, 이어지는 품목, 그 품목에서 크로바의 자리, 준비할 것을 한 줄로 정리했습니다. 위에서 아래로 기회가 큰 순서입니다.</p>
+  </div>
+  <div class="panel">
+    <div class="tbl-wrap"><table class="pol">
+      <thead><tr><th style="width:19%">정책 (확정 숫자)</th><th style="width:15%">이어지는 품목</th><th style="width:20%">크로바의 자리 (2026)</th><th style="width:30%">준비할 것</th><th style="width:16%">출처 · 수준</th></tr></thead>
+      <tbody>
+        <tr><td>학교 노후시설·교구 개선 <span class="num">1조</span><br><span class="src">2027 한시. 쓰는 곳: 냉난방·창호·화장실·바닥·책걸상. 책걸상 내구연한 초과 28%(항목 중 최고)</span></td>
+          <td>학생용책상 · 교실용걸상 (명시)<br><span class="src">사물함·과학실은 명시 안 됨</span></td>
+          <td>미등록. 두 품목 시장 407억, 학생용책상 1~4위(성림교구·페렉스·우진교구·캠퍼스라인)가 각 32~33억. 크로바 고객 400곳 넘게가 다른 업체에서 73억 구매</td>
+          <td><b>상반기 안에 KS(학생용 책상·의자) 인증과 조달 등록.</b> 1조는 상반기 수요조사 뒤 하반기 집행이 유력합니다. 2026 시장 기준 점유율 3~5%면 12~20억입니다 <span class="lv a">가정</span>.</td>
+          <td class="src"><a href="https://www.hankyung.com/article/202612036495i">한국경제</a> · <a href="https://supple.kr/news/cmx8i8yl9aw23sra199m1cal6">관련 보도</a> · <a href="https://www.hangyo.com/mobile/article.html?no=110064">한국교육신문</a><br><span class="lv f">확인</span> 예산 <span class="lv a">가정</span> 집행 시기</td></tr>
+        <tr><td>경기 미래형 과학실 <span class="num">475교 · 203억</span> (2026)<br><span class="src">확장형 83교 학교당 약 1억 = 노후 과학실 전면 개선. 교육부 과학교육 종합계획(2025~29)</span></td>
+          <td>실험대 · 실험기구진열장 · 실험실용싱크대 · 칠판보조장 · 약품장</td>
+          <td>실험실 계열 시장 776억 중 59억(7.6%). 진열장·칠판보조장 1위, 실험대 3위. 매출 56%가 경기. <b>약품장은 미등록</b>(시장 104억, 크로바 고객 구매 21억)</td>
+          <td><b>약품장 등록으로 과학실 한 세트 완성.</b> 경기 확장형 학교 목록을 받아 직접 제안합니다. 실험대 1위 삼인싸이언스(30억)와의 차이 14억이 목표입니다.</td>
+          <td class="src"><a href="https://www.kgnews.co.kr/mobile/article.html?no=894742">경기신문</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148937722">교육부</a><br><span class="lv f">확인</span> 2026 물량 <span class="lv a">가정</span> 2027 물량</td></tr>
+        <tr><td>중앙부처 세종 2차 이전 <span class="num">27개 기관 2,995명</span><br><span class="src">2027 상반기 6곳, 하반기 19곳 임차 이전. 이전 지원 897억</span></td>
+          <td>책상 · 회의용탁자 · 사무실칸막이 · 캐비닛 · 이동형파일서랍</td>
+          <td>사무가구 점유 1~3%(책상 7위, 칸막이 23위). 2026년 중대범죄수사청 개청에 5.9억을 납품한 경험이 있습니다. 같은 기관에서 칸막이·의자·캐비닛은 경쟁사에 갔습니다.</td>
+          <td><b>신설·이전 기관용 '사무실 한 세트' 견적표</b>(1인 책상·의자·수납·칸막이)를 만듭니다. 칸막이 단가를 경쟁사 수준(15~27% 차이)으로 맞춥니다.</td>
+          <td class="src"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148973606">행정안전부</a> · <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=227187">법률신문</a><br><span class="lv f">확인</span> 일정 <span class="lv a">가정</span> 새 집기 구매 여부</td></tr>
+        <tr><td>MAS 2단계경쟁 확대 <span class="num">2027-01-01</span><br><span class="src">기준금액(5천만·중기간 1억) 미만도 기관이 원하면 경쟁. 계약이행실적이 기본 평가항목</span></td>
+          <td>전 품목 (특히 소액 다건 학교 구매)</td>
+          <td>경쟁사보다 비싼 상품: 칸막이 +15~27%, 이동식스툴테이블 +22%, 접이식의자 +11%</td>
+          <td><b>12월 안에 비싼 상품 단가와 사양을 정비</b>하고, 납기·이행 기록을 관리합니다.</td>
+          <td class="src"><a href="https://dazabi.com/insurance_magazine/article.php?id=23565">보도</a> · <a href="https://www.heraldk.com/article/2026011216174604894">헤럴드</a><br><span class="lv f">확인</span></td></tr>
+        <tr><td>우수조달물품 가구 전용 심사 <span class="num">2026 2회차~</span><br><span class="src">연 4회 신청(1·4·7·10월). 3회차 264개 중 46개 지정. 지정되면 최대 6년 수의계약·쇼핑몰 등재</span></td>
+          <td>크로바 1위 품목 (실험기구진열장 · 칠판보조장) · 실험대</td>
+          <td>우수제품 지정 상품 여부는 확인하지 못함. 가구에서는 연결의자·수강용탁자 우수제품이 이미 단가계약 중</td>
+          <td><b>1월 신청(1회차)을 목표로 과학실 품목 1~2개를 우수제품으로 준비.</b> 1월부터 넓어지는 2단계경쟁(가격 경쟁)을 피하는 길입니다 <span class="lv e">추정</span>.</td>
+          <td class="src"><a href="https://pps.go.kr/kor/content.do?key=00297">조달청</a> · <a href="https://kbmaeil.com/article/20261029500552">경북매일</a><br><span class="lv f">확인</span> 제도 <span class="lv a">가정</span> 크로바 지정 가능성</td></tr>
+        <tr><td>직접생산 위반 제재 강화 <span class="num">2026-10-01</span><br><span class="src">환수금 정률화(직접생산·원산지 위반 20%). 10/22 34개사 87억, 6/26 18개사 8.6억 환수. 9월부터 자료 미제출 과태료</span></td>
+          <td>전 품목</td>
+          <td>직접 생산하는 제조사. 사물함·캐비닛에서 빠르게 큰 신흥 업체(청송·다우 등)의 생산 방식은 확인하지 못함</td>
+          <td><b>제조 이력·공정 자료를 정리해 두고</b> 수요기관 제안서에 '직접 생산'을 근거로 넣습니다.</td>
+          <td class="src"><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=229250">법률신문</a> · <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230143">법률신문(특수조건)</a><br><span class="lv f">확인</span> 제재 <span class="lv a">가정</span> 경쟁사 영향</td></tr>
+        <tr><td>중소기업자간 경쟁제품 재지정 <span class="num">2028~2030</span><br><span class="src">지금 616개, 2027년까지 유효. 차기 지정은 2027년에 검토</span></td>
+          <td>가구 세부품명 전반</td>
+          <td>중소기업. 가구 품목이 계속 지정되면 대기업(사무가구로 옮겨 오는 가구 대기업)과의 경쟁을 막아 줍니다</td>
+          <td><b>2027년 상반기에 가구 조합을 통해 재지정 의견을 냅니다.</b> 지금 지정 목록에 가구가 들어 있는지부터 원문으로 확인합니다.</td>
+          <td class="src"><a href="https://view.asiae.co.kr/article/2026070209425796469">아시아경제</a><br><span class="lv f">확인</span> 일정 <span class="lv a">가정</span> 가구 포함 여부</td></tr>
+        <tr><td>군 숙소·생활관 <span class="num">간부 1인1실 1,124실</span><br><span class="src">2027 상반기 완성. 2026-11 생활관 1인 관물대 권고</span></td>
+          <td>침대 · 군용사물함 · 책상</td>
+          <td>침대 점유 1.2%(20위). 군용사물함 미등록(시장 29억)</td>
+          <td>숙소 수요는 상반기에 끝납니다. <b>새로 뛰어들기보다 기존 군 고객(포병·공병여단) 재구매만 챙깁니다.</b></td>
+          <td class="src"><a href="https://www.mt.co.kr/politics/2025/11/07/2025110623563994464">머니투데이</a> · <a href="https://www.insight.co.kr/news/5967">보도</a><br><span class="lv f">확인</span> <span class="lv e">추정</span> 수요 감소</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h3>줄이는 쪽으로 작용하는 정책</h3>
+    <ul class="risk">
+      <li><b>학생 수 감소:</b> 초중고 학생이 2025년 501만 명에서 2027년 466만, 2031년 381만 명으로 24% 줄어듭니다 <span class="lv f">확인</span>. 사물함·학생용 가구 시장이 줄어든 흐름이 이어집니다. → 교체·특별실(과학실) 수요로 무게를 옮깁니다. <a href="https://www.ytn.co.kr/_ln/0134_202601131127516361">YTN</a></li>
+      <li><b>교육교부금 산식 개편:</b> 내국세 연동이 폐지됐고 교육청 미반영 예산이 4.87조입니다 <span class="lv f">확인</span>. 2028년부터 교육청 자체 시설비가 줄 가능성이 큽니다 <span class="lv e">추정</span>. → 1조 같은 국가 한시 사업과 과학실 공모 사업을 따라갑니다. <a href="https://www.fnnews.com/news/202612031102071270">파이낸셜뉴스</a></li>
+      <li><b>2차 공공기관 지방이전(350여 곳, 2027 상반기 착수):</b> 크로바 매출의 79%인 경기·서울에서 기관이 빠져나갑니다 <span class="lv e">추정</span>. 명단은 아직 발표되지 않았습니다. <a href="https://www.segye.com/newsView/20260903515819">세계일보</a></li>
+      <li><b>가구 대기업의 사무가구 진출:</b> 현대리바트 사무가구 매출 986억 → 1,370억, 한샘 기업 대상 매출 비중 49% <span class="lv f">확인</span>. 세종 이전 같은 큰 사무가구 건에서 경쟁이 심해질 수 있습니다 <span class="lv e">추정</span>. <a href="https://view.asiae.co.kr/article/2026040613253941463">아시아경제</a> · <a href="https://www.mt.co.kr/article/2026042009463748461">머니투데이</a></li>
+      <li><b>지방 교육청의 지역 업체 우대:</b> 전남광주통합특별시교육청이 교육물품박람회(9/30~10/2, 가구 포함)를 열고 학교장터(S2B) 기획전을 상시로 운영합니다 <span class="lv f">확인</span>. 경기·서울 밖 학교 시장은 지역 업체 쪽으로 기웁니다 <span class="lv e">추정</span>. <a href="https://news.mtn.co.kr/news-detail/2026100106103038854">머니투데이방송</a></li>
+      <li><b>교육청 자체 시설 계획은 가구가 빠져 있음:</b> 서울교육청 2027~28 교육환경개선 계획은 화장실·급식실·냉난방·소방 위주입니다 <span class="lv f">확인</span>. 학교 가구 교체는 1조 같은 국가 사업에 기대야 합니다 <span class="lv e">추정</span>. <a href="https://mobile.newsis.com/view/NISX20260604_0003655962">뉴시스</a></li>
+      <li><b>지방정부 자율구매 2027 전국 확대:</b> 지금은 전기·전자만 대상이고 가구 포함 여부는 정해지지 않았습니다 <span class="lv a">가정</span>. <a href="https://www.newsis.com/view/NISX20251119_0003408742">뉴시스</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="sec-head">
+    <div class="eyebrow">3 · 실행 일정</div>
+    <h2>2027년 분기별로 할 일</h2>
+  </div>
+  <div class="tl">
+    <div><h3>지금 ~ 12월</h3><ul>
+      <li>계약 종료 상품 523개(사물함 110·책장 108·소파 69·작업용의자 66) 중 팔린 규격만 재계약</li>
+      <li>칸막이·스툴테이블·접이식의자 단가와 사양 정비 (1/1 2단계경쟁 확대 전)</li>
+    </ul></div>
+    <div><h3>1분기</h3><ul>
+      <li>약품장 등록 착수 → 과학실 세트</li>
+      <li>우수제품 1회차(1월) 신청 · 안 되면 4월</li>
+      <li>경기도교육청 미래형 과학실 대상 학교 확인 후 제안</li>
+      <li>세종 상반기 이전 6개 기관에 사무실 세트 제안</li>
+    </ul></div>
+    <div><h3>2분기</h3><ul>
+      <li>학생용책상·교실용걸상 KS 인증과 조달 등록 완료</li>
+      <li>1조 수요조사 단계에서 경기·서울 교육지원청에 책걸상 교체 수요 확인</li>
+      <li>1월 매출(연 매출의 약 16%) 이후 재고 계획</li>
+    </ul></div>
+    <div><h3>하반기</h3><ul>
+      <li>1조 집행 시기에 맞춰 학교 영업 (책걸상 + 사물함·수납)</li>
+      <li>세종 하반기 이전 19개 기관</li>
+      <li>사물함은 청송·다우와 겹치는 규격의 단가 비교</li>
+      <li>중기간 경쟁제품 재지정(2028~) 의견 제출</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 근거 -->
+<section>
+  <div class="sec-head"><div class="eyebrow">근거 데이터</div><h2>펼쳐서 확인하기</h2></div>
+
+  <details>
+    <summary>6년 실적과 품목별 매출</summary>
+    <div class="inner">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>연도</th><th class="r">매출</th><th class="r">순위</th><th class="r">시장</th><th class="r">점유율</th><th class="r">1/1~12/7 매출</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td class="r">212.6억</td><td class="r">8위</td><td class="r">9,195억</td><td class="r">2.31%</td><td class="r">177.6억</td></tr>
+          <tr><td>2022</td><td class="r">196.0억</td><td class="r">5위</td><td class="r">8,937억</td><td class="r">2.19%</td><td class="r">161.5억</td></tr>
+          <tr><td>2023</td><td class="r">226.4억</td><td class="r">5위</td><td class="r">8,902억</td><td class="r">2.54%</td><td class="r">205.4억</td></tr>
+          <tr><td>2024</td><td class="r">222.1억</td><td class="r">6위</td><td class="r">9,241억</td><td class="r">2.40%</td><td class="r">194.0억</td></tr>
+          <tr><td>2025</td><td class="r">195.5억</td><td class="r">7위</td><td class="r">8,606억</td><td class="r">2.27%</td><td class="r">173.6억</td></tr>
+          <tr><td>2026*</td><td class="r">204.5억</td><td class="r">6위</td><td class="r">7,869억</td><td class="r">2.60%</td><td class="r">204.5억</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl-wrap"><table class="heat">
+        <thead><tr><th>품목 (억)</th><th class="c">2021</th><th class="c">2022</th><th class="c">2023</th><th class="c">2024</th><th class="c">2025</th><th class="c">2026*</th></tr></thead>
+        <tbody><tr><td class="lab">사물함</td><td class="c dark" data-v style="--p:100">71</td><td class="c dark" data-v style="--p:58">41</td><td class="c dark" data-v style="--p:54">38</td><td class="c dark" data-v style="--p:45">32</td><td class="c" data-v style="--p:30">21</td><td class="c" data-v style="--p:28">20</td></tr><tr><td class="lab">캐비닛</td><td class="c" data-v style="--p:20">14</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:34">24</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:32">23</td></tr><tr><td class="lab">칠판보조장</td><td class="c" data-v style="--p:21">15</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:30">21</td><td class="c" data-v style="--p:30">21</td><td class="c" data-v style="--p:30">21</td></tr><tr><td class="lab">작업용의자</td><td class="c" data-v style="--p:20">14</td><td class="c" data-v style="--p:18">13</td><td class="c" data-v style="--p:24">17</td><td class="c" data-v style="--p:34">24</td><td class="c" data-v style="--p:34">24</td><td class="c" data-v style="--p:27">19</td></tr><tr><td class="lab">실험기구진열장</td><td class="c" data-v style="--p:17">12</td><td class="c" data-v style="--p:14">10</td><td class="c" data-v style="--p:21">15</td><td class="c" data-v style="--p:17">12</td><td class="c" data-v style="--p:17">12</td><td class="c" data-v style="--p:24">17</td></tr><tr><td class="lab">실험대</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:15">11</td><td class="c" data-v style="--p:25">18</td><td class="c" data-v style="--p:15">11</td><td class="c" data-v style="--p:14">10</td><td class="c" data-v style="--p:23">16</td></tr><tr><td class="lab">책상</td><td class="c" data-v style="--p:14">10</td><td class="c" data-v style="--p:15">11</td><td class="c" data-v style="--p:30">21</td><td class="c" data-v style="--p:18">13</td><td class="c" data-v style="--p:20">14</td><td class="c" data-v style="--p:20">14</td></tr><tr><td class="lab">책장</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:14">10</td><td class="c" data-v style="--p:17">12</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:13">9</td></tr><tr><td class="lab">회의용탁자</td><td class="c" data-v style="--p:8">6</td><td class="c" data-v style="--p:11">8</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:13">9</td></tr><tr><td class="lab">수강용탁자</td><td class="c" data-v style="--p:8">6</td><td class="c" data-v style="--p:8">6</td><td class="c" data-v style="--p:13">9</td><td class="c" data-v style="--p:11">8</td><td class="c" data-v style="--p:11">8</td><td class="c" data-v style="--p:11">8</td></tr><tr><td class="lab">침대</td><td class="c" data-v style="--p:6">4</td><td class="c" data-v style="--p:14">10</td><td class="c" data-v style="--p:8">6</td><td class="c" data-v style="--p:10">7</td><td class="c" data-v style="--p:6">4</td><td class="c" data-v style="--p:3">2</td></tr></tbody>
+      </table></div>
+      <p class="note">* 2026년은 12/7(크로바)·12/8(시장)까지. 품목 값은 억 단위 반올림입니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>품목별 시장과 크로바 점유율(%)</summary>
+    <div class="inner">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>품목</th><th class="r">2021</th><th class="r">2022</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025</th><th class="r">2026*</th><th class="r">시장(억) 21→26</th></tr></thead>
+        <tbody><tr><td class="lab">사물함</td><td class="r">7.7</td><td class="r">5.9</td><td class="r">5.7</td><td class="r">5.0</td><td class="r">3.7</td><td class="r">4.1</td><td class="r">925→487</td></tr><tr><td class="lab">캐비닛</td><td class="r">3.0</td><td class="r">3.3</td><td class="r">3.4</td><td class="r">4.4</td><td class="r">3.4</td><td class="r">4.8</td><td class="r">460→484</td></tr><tr><td class="lab">칠판보조장</td><td class="r">7.9</td><td class="r">4.8</td><td class="r">4.6</td><td class="r">3.9</td><td class="r">5.4</td><td class="r">7.6</td><td class="r">189→278</td></tr><tr><td class="lab">작업용의자</td><td class="r">1.4</td><td class="r">1.3</td><td class="r">1.7</td><td class="r">2.3</td><td class="r">2.4</td><td class="r">2.1</td><td class="r">997→922</td></tr><tr><td class="lab">실험기구진열장</td><td class="r">5.5</td><td class="r">4.4</td><td class="r">6.4</td><td class="r">5.5</td><td class="r">5.7</td><td class="r">7.7</td><td class="r">218→220</td></tr><tr><td class="lab">실험대</td><td class="r">4.0</td><td class="r">4.5</td><td class="r">7.8</td><td class="r">5.7</td><td class="r">5.0</td><td class="r">7.6</td><td class="r">223→211</td></tr><tr><td class="lab">책상</td><td class="r">2.3</td><td class="r">2.5</td><td class="r">4.7</td><td class="r">2.6</td><td class="r">3.0</td><td class="r">3.1</td><td class="r">443→459</td></tr><tr><td class="lab">책장</td><td class="r">2.9</td><td class="r">2.8</td><td class="r">2.8</td><td class="r">3.7</td><td class="r">2.8</td><td class="r">3.4</td><td class="r">312→266</td></tr><tr><td class="lab">회의용탁자</td><td class="r">2.2</td><td class="r">2.7</td><td class="r">2.8</td><td class="r">2.6</td><td class="r">2.8</td><td class="r">3.1</td><td class="r">279→287</td></tr><tr><td class="lab">수강용탁자</td><td class="r">1.7</td><td class="r">1.6</td><td class="r">2.2</td><td class="r">1.7</td><td class="r">1.8</td><td class="r">2.0</td><td class="r">348→399</td></tr><tr><td class="lab">침대</td><td class="r">2.9</td><td class="r">6.1</td><td class="r">3.9</td><td class="r">3.8</td><td class="r">2.4</td><td class="r">1.2</td><td class="r">136→170</td></tr></tbody>
+      </table></div>
+      <p class="note">시장 효과 = 전년 점유율 × 시장 변화, 점유 효과 = 점유율 변화 × 올해 시장. 품목별로 계산해 더했습니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>2026 품목별 순위와 경쟁사</summary>
+    <div class="inner">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>품목</th><th class="r">크로바</th><th>1~5위 (억)</th></tr></thead>
+        <tbody>
+          <tr><td>칠판보조장</td><td class="r">1위 21</td><td>크로바 21 · 내일퍼렉스 16 · 아모스 16 · 우드그린 14 · 인퍼니 13</td></tr>
+          <tr><td>실험기구진열장</td><td class="r">1위 18</td><td>크로바 18 · 투템 17 · 위노스 15 · 샵플러스 14 · 아모스 13</td></tr>
+          <tr><td>실험실용싱크대</td><td class="r">2위 5</td><td>투템 6 · 크로바 5 · 삼인싸이언스 4 · 아모스 4 · 위노스 3</td></tr>
+          <tr><td>실험대</td><td class="r">3위 16</td><td>삼인싸이언스 30 · 위노스 18 · 크로바 16 · 투템 16 · 아모스 14</td></tr>
+          <tr><td>캐비닛</td><td class="r">4위 23</td><td>아모스 67 · 위노스 36 · 투템 29 · 크로바 23 · 포머스 20</td></tr>
+          <tr><td>사물함</td><td class="r">4위 20</td><td>위노스 53 · 아모스 52 · 한성넥스 22 · 크로바 20 · 투템 19</td></tr>
+          <tr><td>책상</td><td class="r">7위 14</td><td>아모스 85 · 위노스 34 · 코아스 31 · 포머스 20 · 투템 19</td></tr>
+          <tr><td>작업용의자</td><td class="r">13위 19</td><td>베스툴 75 · 어넥스 66 · 코아스 44 · 아모스 40 · 파트라 40</td></tr>
+          <tr><td>학생용책상 (미등록)</td><td class="r">–</td><td>성림교구 33 · 페렉스 33 · 우진교구 32 · 캠퍼스라인 32 · 선진공업 24 (32곳)</td></tr>
+          <tr><td>교실용걸상 (미등록)</td><td class="r">–</td><td>캠퍼스라인 22 · 성림교구 21 · 우진교구 20 · 페렉스 19 · 선진공업 15 (30곳)</td></tr>
+          <tr><td>약품장 (미등록)</td><td class="r">–</td><td>오맥스 22 · 지오필테크 22 · 신생 14 · 제이오텍 10 · 에스엔에스 5 (31곳)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>경쟁사 6년 품목 매출 (사물함 · 캐비닛 · 칠판보조장 · 실험대)</summary>
+    <div class="inner">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>품목 · 업체</th><th class="r">2021</th><th class="r">2022</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025</th><th class="r">2026*</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:700">사물함 시장</td><td class="r">925</td><td class="r">699</td><td class="r">669</td><td class="r">646</td><td class="r">570</td><td class="r">487</td></tr><tr><td style="padding-left:22px">크로바</td><td class="r">71</td><td class="r">41</td><td class="r">38</td><td class="r">32</td><td class="r">21</td><td class="r">20</td></tr><tr><td style="padding-left:22px">아모스</td><td class="r">88</td><td class="r">77</td><td class="r">65</td><td class="r">74</td><td class="r">57</td><td class="r">52</td></tr><tr><td style="padding-left:22px">위노스</td><td class="r">85</td><td class="r">43</td><td class="r">54</td><td class="r">60</td><td class="r">66</td><td class="r">53</td></tr><tr><td style="padding-left:22px">포머스</td><td class="r">49</td><td class="r">42</td><td class="r">37</td><td class="r">51</td><td class="r">21</td><td class="r">18</td></tr><tr><td style="padding-left:22px">청송퍼니처</td><td class="r">0.7</td><td class="r">4</td><td class="r">6</td><td class="r">11</td><td class="r">20</td><td class="r">16</td></tr><tr><td style="padding-left:22px">투템</td><td class="r">16</td><td class="r">14</td><td class="r">16</td><td class="r">25</td><td class="r">21</td><td class="r">19</td></tr><tr><td style="padding-left:22px">샵플러스</td><td class="r">0.3</td><td class="r">0.5</td><td class="r">3</td><td class="r">14</td><td class="r">8</td><td class="r">8</td></tr><tr><td style="font-weight:700">캐비닛 시장</td><td class="r">460</td><td class="r">511</td><td class="r">493</td><td class="r">542</td><td class="r">501</td><td class="r">484</td></tr><tr><td style="padding-left:22px">크로바</td><td class="r">14</td><td class="r">17</td><td class="r">17</td><td class="r">24</td><td class="r">17</td><td class="r">23</td></tr><tr><td style="padding-left:22px">위노스</td><td class="r">39</td><td class="r">38</td><td class="r">44</td><td class="r">41</td><td class="r">52</td><td class="r">36</td></tr><tr><td style="padding-left:22px">청송퍼니처</td><td class="r">0.8</td><td class="r">5</td><td class="r">7</td><td class="r">7</td><td class="r">18</td><td class="r">16</td></tr><tr><td style="padding-left:22px">다우퍼니처</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">2</td><td class="r">8</td><td class="r">10</td></tr><tr><td style="padding-left:22px">코아스</td><td class="r">51</td><td class="r">31</td><td class="r">25</td><td class="r">22</td><td class="r">19</td><td class="r">11</td></tr><tr><td style="font-weight:700">칠판보조장 시장</td><td class="r">189</td><td class="r">357</td><td class="r">369</td><td class="r">534</td><td class="r">391</td><td class="r">278</td></tr><tr><td style="padding-left:22px">크로바</td><td class="r">15</td><td class="r">17</td><td class="r">17</td><td class="r">21</td><td class="r">21</td><td class="r">21</td></tr><tr><td style="padding-left:22px">우드그린</td><td class="r">14</td><td class="r">26</td><td class="r">25</td><td class="r">25</td><td class="r">10</td><td class="r">14</td></tr><tr><td style="padding-left:22px">샵플러스</td><td class="r">8</td><td class="r">16</td><td class="r">17</td><td class="r">21</td><td class="r">19</td><td class="r">8</td></tr><tr><td style="padding-left:22px">네오퍼스</td><td class="r">–</td><td class="r">–</td><td class="r">0.7</td><td class="r">9</td><td class="r">28</td><td class="r">12</td></tr><tr><td style="padding-left:22px">내일퍼렉스</td><td class="r">4</td><td class="r">10</td><td class="r">11</td><td class="r">13</td><td class="r">11</td><td class="r">16</td></tr><tr><td style="font-weight:700">실험대 시장</td><td class="r">223</td><td class="r">244</td><td class="r">231</td><td class="r">194</td><td class="r">199</td><td class="r">211</td></tr><tr><td style="padding-left:22px">크로바</td><td class="r">9</td><td class="r">11</td><td class="r">18</td><td class="r">11</td><td class="r">10</td><td class="r">16</td></tr><tr><td style="padding-left:22px">삼인싸이언스</td><td class="r">24</td><td class="r">30</td><td class="r">22</td><td class="r">20</td><td class="r">28</td><td class="r">30</td></tr><tr><td style="padding-left:22px">위노스</td><td class="r">8</td><td class="r">8</td><td class="r">13</td><td class="r">18</td><td class="r">21</td><td class="r">18</td></tr><tr><td style="padding-left:22px">투템</td><td class="r">8</td><td class="r">5</td><td class="r">9</td><td class="r">11</td><td class="r">16</td><td class="r">16</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">업체 상세 화면의 연도별 세부품명 매출(억, 1억 이상은 정수)입니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>2026년 크로바 현재 모습 (등록 상품 · 단가 · 고객)</summary>
+    <div class="inner">
+      <ul class="risk">
+        <li>등록 상품 3,316개 중 941개(28%)가 3년간 판매 없음. 523개는 2026-12-31에 계약 종료 <span class="lv f">확인</span></li>
+        <li>교육기관 매출 121.8억(59%), 사립학교가 들어 있는 '기타기관' 28.0억(14%). 경기 114.4억(56%), 서울 47.2억 <span class="lv f">확인</span></li>
+        <li>크로바 고객이 크로바에 없는 품목을 산 금액: 학생용책상 44.6억(432곳), 매트리스 40.0억, 보관용선반 38.1억, 교실용걸상 28.5억(481곳), 약품장 21.3억 <span class="lv f">확인</span></li>
+        <li>비슷한 크기 경쟁 상품보다 비싼 것: 칸막이 OPB8012B 230,000원(세계로 180,600 · 뷰로맥스 200,000), 이동식스툴테이블 837,000원(하나로오에이 685,229), 접이식의자 185,000원(베스툴 167,295) <span class="lv f">확인</span></li>
+        <li>매출은 1~2월과 11~12월 네 달에 50~60%가 몰립니다 <span class="lv f">확인</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>2026년 조달 가구 관련 기사</summary>
+    <div class="inner">
+      <ul class="risk">
+        <li>우수조달물품 가구 전용 심사서 도입, 3회차 46개 지정, 호수산업 고정식 연결의자 신규 지정 — <a href="https://pps.go.kr/kor/content.do?key=00297">조달청</a> · <a href="https://kbmaeil.com/article/20261029500552">경북매일 10/29</a> · <a href="https://kbmaeil.com/article/20260730500526">경북매일 7/30</a></li>
+        <li>조달 부정행위 환수금 정률화(10/1 시행), 10/22 34개사 87억 환수 — <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=229250">법률신문</a> · <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230143">법률신문</a></li>
+        <li>중기간 경쟁제품 616개, 2028~ 차기 지정은 2027년 검토 — <a href="https://view.asiae.co.kr/article/2026070209425796469">아시아경제 7/2</a></li>
+        <li>물품 다수공급자계약 업무처리규정 2·5·7월 개정(훈령 제2400호, 7/21) — <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=167393243">법령 원문</a></li>
+        <li>전남광주 교육물품박람회, 가구 포함·S2B 기획전 — <a href="https://news.mtn.co.kr/news-detail/2026100106103038854">머니투데이방송 10/1</a> · <a href="https://news.mtn.co.kr/news-detail/2026070717555020228">머니투데이방송 7/7</a></li>
+        <li>서울교육청 2027~28 교육환경개선 계획(시설 위주) — <a href="https://mobile.newsis.com/view/NISX20260604_0003655962">뉴시스 6/4</a></li>
+        <li>가구 대기업의 사무가구 확대 — <a href="https://view.asiae.co.kr/article/2026040613253941463">아시아경제 4/6</a> · <a href="https://www.mt.co.kr/article/2026042009463748461">머니투데이 4/20</a> · <a href="https://news.mtn.co.kr/news-detail/2026061216350127244">머니투데이방송 6/12</a></li>
+        <li>학교 가구 소액 수의계약 사례: 고교학점제 공간조성 가구 약 3천만 원, 신설학교 비품 약 5,586만 원. 나라장터 쇼핑몰 실적에 잡히지 않는 시장입니다 — <a href="https://www.sankun.com/bid-info/aguPCJVnmniqSl6QRw8wThOmv-Xt8ajFrDM8zMXTVLw">공고 1</a> · <a href="https://www.sankun.com/bid-info/83qbtyLeJWXk_Ar59XqG7AB1rv2SYK3D58WoYgjg0To">공고 2</a></li>
+      </ul>
+      <p class="note">2026-12-09 검색 기준입니다. 기사 요약을 옮긴 것이라 원문 수치는 다시 확인이 필요합니다. 가구 품목에 한정된 적발 사례와 교육청 단위 책걸상 일괄 교체 공고는 찾지 못했습니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>데이터 기준과 주의할 점</summary>
+    <div class="inner appendix">
+      <ol>
+        <li>실적은 나라장터 종합쇼핑몰 납품요구(가구 55개 세부품명)이며, 크로바는 2026-12-07, 시장·경쟁사는 2026-12-08이 기준입니다.</li>
+        <li>업체 상세 화면은 1억 원 이상을 억 단위 정수로 보여 줘서, 품목·업체별 값과 분해값은 ±0.5억 범위의 근삿값입니다.</li>
+        <li>2024년 이전 품목별 업체 순위는 화면에서 열리지 않아, 경쟁사 20곳의 업체 상세 화면에서 품목 매출을 따로 모았습니다. 이 20곳 밖의 업체 몫은 '나머지 업체'로만 보입니다.</li>
+        <li>정책 숫자는 2026-12-09에 확인한 공식 발표와 보도입니다. 1조 원 사업의 배분 방식, 사물함·과학실 포함 여부, 2027년 전국 과학실 예산은 아직 발표되지 않았습니다.</li>
+        <li>사회연대경제기업 우선구매 제도(2028 시행 예정)는 보도로만 확인했습니다: <a href="https://www.venturesquare.net/1116251/">벤처스퀘어</a>, <a href="https://www.kbmaeil.com/article/20260729500180">경북매일</a>.</li>
+        <li>'점유율 3~5%면 12~20억' 같은 크기 추정은 2026년 시장 크기에 점유율을 곱한 가정입니다. 1조 원 집행으로 시장이 커지면 더 커집니다.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</div>
+
+</body>
+</html>
