@@ -183,6 +183,19 @@ table.heat{table-layout:fixed}
 .yrrow .v{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
 .yrhead{font-size:12px;color:var(--muted)}
 .yrhead span:nth-child(2){text-align:right}
+.yt td,.yt th{font-size:13.5px;vertical-align:top}
+.yt .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yt .src{display:block;font-size:11.5px;font-weight:400}
+.yt td.r,.yt th.r{font-family:var(--f-body);padding-left:6px;padding-right:6px}
+.yt td:last-child,.yt th:last-child{width:40%}
+.yt td:first-child{white-space:nowrap}
+.yt .n{color:var(--rust);font-weight:600}
+.yt .p{color:var(--steel);font-weight:600}
+.yt tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+.yt tr.part td{color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 14px}
+.how div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.how b{display:block;margin-bottom:2px}
 .pol td{font-size:13.5px}
 .pol td:first-child{font-weight:500}
 .pol .num{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
@@ -249,9 +262,9 @@ td.r,th.r{white-space:nowrap}
 <header class="masthead">
   <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
   <div class="eyebrow">2027 조달 전략 · 주식회사 크로바가구 · 나라장터 6년 실적과 2027년 확정 정책 근거</div>
-  <h1>사물함에서 빠진 51억 중 34억은 시장 축소, 17억은 신흥 업체에 내준 몫입니다</h1>
+  <h1>2021→2025년 줄어든 매출 17억 중 10억은 경쟁사에 내준 점유율, 대부분 사물함입니다</h1>
   <ul class="sum">
-    <li><b>1</b><span><b style="font-family:inherit;color:inherit">왜 빠졌나:</b> 6년간 시장 축소로 −27억, 점유율 변화로 +17억입니다. 사물함 하나에서 51억이 빠졌는데, 34억은 시장 축소, 17억은 청송퍼니처·투템·위노스·샵플러스·다우퍼니처에 점유율을 내준 몫입니다.</span></li>
+    <li><b>1</b><span><b style="font-family:inherit;color:inherit">왜 빠졌나:</b> 2021→2025년 매출이 213억에서 196억으로 17억 줄었습니다. 점유율 하락이 10억, 시장 축소가 6억입니다. 사물함에서만 50억이 빠졌고(시장 27억, 점유율 23억), 점유율은 청송퍼니처·투템·샵플러스·다우퍼니처가 가져갔습니다.</span></li>
     <li><b>2</b><span><b style="font-family:inherit;color:inherit">2027년 기회:</b> 확정된 예산 중 크로바와 바로 이어지는 것은 세 가지입니다. 학교 노후시설 1조(책걸상 명시), 경기 과학실 개선(크로바 1위 품목), 중앙부처 세종 이전 27개 기관(사무가구)입니다.</span></li>
     <li><b>3</b><span><b style="font-family:inherit;color:inherit">준비할 것:</b> 12월에 단가와 등록 상품을 정리하고, 상반기에 약품장·학생용책상·교실용걸상을 등록하며 과학실 품목은 우수제품을 신청합니다. 하반기 1조 집행에 맞춰 학교 영업을 합니다.</span></li>
   </ul>
@@ -265,8 +278,8 @@ td.r,th.r{white-space:nowrap}
 
 <div class="figures">
   <div class="fig"><span class="k">2026 매출 · 순위</span><span class="v">204.5<small>억</small></span><span class="s">604곳 중 6위 · 같은 기간 +18%</span></div>
-  <div class="fig bad"><span class="k">6년 시장 축소 효과</span><span class="v">−27<small>억</small></span><span class="s">사물함 시장 925→487억</span></div>
-  <div class="fig"><span class="k">6년 점유율 효과</span><span class="v">+17<small>억</small></span><span class="s">캐비닛·실험대·진열장 상승</span></div>
+  <div class="fig bad"><span class="k">2021→2025 점유율 탓</span><span class="v">−10<small>억</small></span><span class="s">사물함 −23 · 작업용의자 +10</span></div>
+  <div class="fig bad"><span class="k">2021→2025 시장 탓</span><span class="v">−6<small>억</small></span><span class="s">사물함 시장 925→570억</span></div>
   <div class="fig bad"><span class="k">12/31 계약 종료</span><span class="v">523<small>개</small></span><span class="s">3년간 판매 없는 상품</span></div>
 </div>
 
@@ -274,57 +287,52 @@ td.r,th.r{white-space:nowrap}
 <section>
   <div class="sec-head">
     <div class="eyebrow">1 · 빠진 매출은 왜 빠졌나</div>
-    <h2>나쁜 해 셋 중 둘은 경쟁에서, 2025년은 시장에서 빠졌습니다</h2>
-    <p>해마다 매출 변화를 '시장이 커지거나 줄어서 생긴 몫'과 '크로바 점유율이 바뀌어서 생긴 몫'으로 나눴습니다 <span class="lv e">추정</span>.</p>
+    <h2>2021→2025년 매출 17억 감소: 점유율 하락 10억, 시장 축소 6억</h2>
+    <p>매출이 줄어든 해는 2022·2024·2025년입니다. 2022·2024년은 시장이 그대로이거나 커졌는데 크로바 점유율이 떨어졌고, 2025년은 시장 축소(−17억)가 점유율 하락(−8억)보다 컸습니다 <span class="lv e">추정</span>.</p>
+  </div>
+  <div class="how">
+    <div><b>시장 탓</b>크로바 품목별 점유율이 전년 그대로였다고 보고, 품목 시장 크기 변화만 반영했을 때 생기는 매출 변화</div>
+    <div><b>점유율 탓 (경쟁)</b>실제 매출 변화에서 '시장 탓'을 뺀 나머지. 같은 시장에서 경쟁사에 내주거나 가져온 몫</div>
+    <div><b>예: 2025년 사물함</b>시장 646→570억(−12%), 크로바 32→21억. 점유율 그대로였다면 −4억(시장 탓), 나머지 −7억은 점유율 하락(점유율 탓)</div>
   </div>
   <div class="panel">
-    <div class="yrrow yrhead"><span>기간</span><span style="text-align:right">← 줄어든 몫</span><span>늘어난 몫 →</span><span class="v">매출 변화</span></div>
-    <div class="yrrow"><span>2021→2022</span>
-  <span class="half neg"><span class="bc" style="width:57%"></span></span>
-  <span class="half"><span class="bm" style="width:6%"></span></span>
-  <span class="v">−16.6억</span></div><div class="yrrow"><span>2022→2023</span>
-  <span class="half neg"></span>
-  <span class="half"><span class="bm" style="width:3%"></span><span class="bc" style="width:97%"></span></span>
-  <span class="v">+30.4억</span></div><div class="yrrow"><span>2023→2024</span>
-  <span class="half neg"><span class="bc" style="width:56%"></span></span>
-  <span class="half"><span class="bm" style="width:41%"></span></span>
-  <span class="v">−4.3억</span></div><div class="yrrow"><span>2024→2025</span>
-  <span class="half neg"><span class="bm" style="width:62%"></span><span class="bc" style="width:31%"></span></span>
-  <span class="half"></span>
-  <span class="v">−26.6억</span></div><div class="yrrow"><span>2025→2026*</span>
-  <span class="half neg"><span class="bm" style="width:60%"></span></span>
-  <span class="half"><span class="bc" style="width:82%"></span></span>
-  <span class="v">+9억</span></div>
-    <div class="legend" style="margin-top:10px"><span><i style="background:var(--steel-soft)"></i>시장 크기 변화</span><span><i style="background:var(--rust)"></i>점유율 변화(경쟁)</span></div>
-    <p class="note">주요 19개 품목(매출의 약 90%)으로 나눈 값이라 막대 합이 매출 변화와 조금 다릅니다. * 2026년은 12/8까지라 시장 축소 몫이 실제보다 크게 나옵니다.</p>
+    <div class="tbl-wrap"><table class="yt">
+      <thead><tr><th>연도</th><th class="r">크로바 매출(억)<span class="src">점유율</span></th><th class="r">전년 대비</th><th class="r">시장 탓<span class="src">가구 시장 전체</span></th><th class="r">점유율 탓</th><th>가장 크게 움직인 품목(억)</th></tr></thead>
+      <tbody>
+        <tr><td>2021</td><td class="r">212.6<span class="src">2.31%</span></td><td class="r"></td><td class="r"><span class="src">9,195억</span></td><td class="r"></td><td></td></tr>
+        <tr><td>2022</td><td class="r">196.0<span class="src">2.19%</span></td><td class="r"><span class="n">−16.6</span></td><td class="r"><span class="p">+1.5</span><span class="src">9,195→8,937억 (−3%)</span></td><td class="r"><span class="n">−15.5</span></td><td>사물함 −30(시장 −17, 점유율 −13) · 칠판보조장 점유율 −11</td></tr>
+        <tr><td>2023</td><td class="r">226.4<span class="src">2.54%</span></td><td class="r"><span class="p">+30.4</span></td><td class="r"><span class="p">+0.7</span><span class="src">→8,902억 (0%)</span></td><td class="r"><span class="p">+26.3</span></td><td>책상 +10 · 실험대 +7 · 실험기구진열장 +5 (모두 점유율 상승)</td></tr>
+        <tr><td>2024</td><td class="r">222.1<span class="src">2.40%</span></td><td class="r"><span class="n">−4.3</span></td><td class="r"><span class="p">+11</span><span class="src">→9,241억 (+4%)</span></td><td class="r"><span class="n">−15</span></td><td>책상 점유율 −11 · 사물함 점유율 −5 · 실험대 점유율 −4</td></tr>
+        <tr><td>2025</td><td class="r">195.5<span class="src">2.27%</span></td><td class="r"><span class="n">−26.6</span></td><td class="r"><span class="n">−16.7</span><span class="src">→8,606억 (−7%)</span></td><td class="r"><span class="n">−8.3</span></td><td>사물함 −11(시장 −4, 점유율 −7) · 캐비닛 −7(점유율 −5)</td></tr>
+        <tr class="tot"><td>2021→2025</td><td class="r">212.6→195.5<span class="src">2.31→2.27%</span></td><td class="r"><span class="n">−17.1</span></td><td class="r"><span class="n">−5.6</span><span class="src">−6%</span></td><td class="r"><span class="n">−10.4</span></td><td>사물함 −50(시장 −27, 점유율 −23)이 거의 전부. 작업용의자 +10은 점유율 상승</td></tr>
+        <tr class="part"><td>2026<span class="src">12/8까지</span></td><td class="r">204.5<span class="src">2.60%</span></td><td class="r">같은 기간 +31<span class="src">173.6→204.5 (+18%)</span></td><td class="r" colspan="2">연중이라 나누지 않음</td><td>캐비닛·실험대·실험기구진열장 점유율 상승</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">시장 탓·점유율 탓은 주요 19개 품목(매출의 약 90%)으로 계산해, 둘을 더한 값이 전년 대비와 조금 다릅니다. 점유율 = 크로바 매출 ÷ 조달 가구 시장 전체(가구 55개 세부품명). 출처: 오늘조달, 나라장터 종합쇼핑몰 납품요구.</p>
   </div>
 
   <div class="split2">
     <div class="card">
-      <h3>사물함 2021→2026</h3>
-      <div class="big">−51억</div>
-      <div class="bar2"><span class="bm" style="width:66%"></span><span class="bc" style="width:34%"></span></div>
-      <p class="why">시장 축소 −34억 · 점유 −17억. 시장이 47% 줄었고, 같은 시기 학생용책상(−69%)·교실용걸상(−68%)도 함께 줄었습니다 <span class="lv f">확인</span>.</p>
-      <p class="who"><b>가져간 곳</b> 청송퍼니처 0.7→16억, 투템 16→19억, 샵플러스 0.3→8억, 다우퍼니처 0→6억. 위노스·아모스는 1·2위를 지켰습니다.</p>
+      <h3>사물함 2021→2025</h3>
+      <div class="big">−50억</div>
+      <p class="why">71억 → 21억. 시장 탓 −27억 · 점유율 탓 −23억. 사물함 시장이 925억에서 570억으로 38% 줄었고, 같은 시기 학생용책상(−71%)·교실용걸상(−69%) 시장도 함께 줄었습니다 <span class="lv f">확인</span>.</p>
+      <p class="who"><b>가져간 곳(2021→2026)</b> 청송퍼니처 0.7→16억, 투템 16→19억, 샵플러스 0.3→8억, 다우퍼니처 0→6억. 위노스·아모스는 1·2위를 지켰습니다.</p>
     </div>
     <div class="card">
-      <h3>2025년 한 해 −27억</h3>
+      <h3>2025년 한 해</h3>
       <div class="big">−27억</div>
-      <div class="bar2"><span class="bm" style="width:67%"></span><span class="bc" style="width:33%"></span></div>
-      <p class="why">시장 −17억 · 경쟁 −8억. 같은 해 교육청 교육환경개선 사업비가 5.5조에서 3.8조로 30.8% 줄었습니다 <span class="lv f">확인</span>. 시장 전체도 9,241억에서 8,606억으로 7% 줄었습니다 <span class="lv f">확인</span>.</p>
+      <p class="why">222억 → 196억. 시장 탓 −17억 · 점유율 탓 −8억. 같은 해 교육청 교육환경개선 사업비가 5.5조에서 3.8조로 30.8% 줄었습니다 <span class="lv f">확인</span>. 시장 전체도 9,241억에서 8,606억으로 7% 줄었습니다 <span class="lv f">확인</span>.</p>
       <p class="who"><b>가져간 곳</b> 사물함: 위노스 60→66억, 청송 11→20억, 한성넥스 18→24억. 캐비닛: 위노스 41→52억, 청송 7→18억, 다우 2→8억.</p>
     </div>
     <div class="card">
       <h3>칠판보조장 2022 · 커진 시장을 놓침</h3>
       <div class="big">−11억</div>
-      <div class="bar2"><span class="bc" style="width:100%"></span></div>
       <p class="why">시장이 189억에서 357억으로 두 배가 됐는데, 크로바는 15억에서 17억으로만 늘어 점유율이 7.9%에서 4.8%로 떨어졌습니다. 점유율을 지켰다면 약 11억이 더 들어왔을 것입니다 <span class="lv e">추정</span>.</p>
       <p class="who"><b>가져간 곳</b> 우드그린 14→26억, 샵플러스 8→16억, 포머스 5→14억, 내일퍼렉스 4→10억.</p>
     </div>
     <div class="card">
       <h3>침대 · 군 숙소 수요를 놓침</h3>
       <div class="big">−8억</div>
-      <div class="bar2"><span class="bc" style="width:100%"></span></div>
       <p class="why">시장은 163억에서 170억으로 그대로인데, 크로바는 10억에서 2억으로 줄어 점유율이 6.1%에서 1.2%가 됐습니다 <span class="lv f">확인</span>.</p>
       <p class="who"><b>가져간 곳</b> 아모스 11→26억, 한성넥스 7→14억, 다우퍼니처 0→6억, 우드메탈 2→7억.</p>
     </div>
