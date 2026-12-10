@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>크로바가구 · 코아스 거래 제한 기간 단기 공략안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 결과 레포트 공통 교정지형 칼럼. 색은 아연도금 강판의 청회색 + 하락·경고에 녹(rust) 주황. */
+:root{
+  --paper:#f7f8f9; --sheet:#ffffff; --ink:#14191d; --ink-2:#47525b; --muted:#7c868e;
+  --rule:#e0e4e7; --rule-2:#c7cdd2;
+  --steel:#2f5d7c; --steel-soft:#c9d8e3; --rust:#b5532a; --rust-soft:#f1d9cd; --ok:#2e7d55;
+  --f-body:"IBM Plex Sans KR","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111518; --sheet:#181d21; --ink:#e9edf0; --ink-2:#bcc5cc; --muted:#87919a;
+    --rule:#262d33; --rule-2:#36404a;
+    --steel:#6c9cc0; --steel-soft:#2a4152; --rust:#e07b4f; --rust-soft:#4a2c1f; --ok:#56b083;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111518; --sheet:#181d21; --ink:#e9edf0; --ink-2:#bcc5cc; --muted:#87919a;
+  --rule:#262d33; --rule-2:#36404a;
+  --steel:#6c9cc0; --steel-soft:#2a4152; --rust:#e07b4f; --rust-soft:#4a2c1f; --ok:#56b083;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 80px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+
+.masthead{position:relative;padding:36px 32px;display:flex;flex-direction:column;gap:14px}
+.crop{position:absolute;width:22px;height:22px;border-color:var(--ink-2);border-style:solid;border-width:0}
+.crop.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
+.crop.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
+.crop.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.crop.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.masthead h1{font-size:clamp(26px,4.6vw,40px);font-weight:700;letter-spacing:-.01em}
+.masthead .lede{font-size:17px;color:var(--ink-2);max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.fig{padding:20px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--rule)}
+.fig:last-child{border-right:0}
+.fig .v{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.fig .v small{font-size:15px;font-weight:500;color:var(--ink-2);margin-left:3px;font-family:var(--f-body)}
+.fig .k{font-size:13px;color:var(--ink-2)}
+.fig .s{font-size:12px;color:var(--muted)}
+.fig.bad .v{color:var(--rust)}
+
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.sec-head h2{font-size:22px;font-weight:700}
+.sec-head p{color:var(--ink-2)}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}
+.panel h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.panel .cap{font-size:13px;color:var(--muted);margin-bottom:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* 연도 막대 */
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:220px;padding-top:24px}
+.yr{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.yr .bar{width:70%;max-width:64px;background:var(--steel);border-radius:3px 3px 0 0}
+.yr .bar.cur{background:var(--steel-soft);border:2px dashed var(--steel);border-bottom:0}
+.yr .amt{font-family:var(--f-mono);font-size:13px;font-weight:500}
+.yr-axis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;border-top:1px solid var(--rule-2);padding-top:8px;text-align:center;font-size:13px}
+.yr-axis span{display:flex;flex-direction:column}
+.yr-axis b{font-weight:500}
+.yr-axis i{font-style:normal;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+
+/* 월 막대 */
+.months{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;align-items:end;height:170px;padding-top:22px}
+.mo{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.mo .bar{width:80%;background:var(--steel-soft);border-radius:2px 2px 0 0}
+.mo.hi .bar{background:var(--steel)}
+.mo .amt{font-family:var(--f-mono);font-size:11px;color:var(--ink-2)}
+.mo-axis{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;border-top:1px solid var(--rule-2);padding-top:6px;text-align:center;font-size:12px;color:var(--ink-2)}
+.mo-axis i{display:block;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* 가로 막대 */
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:110px 1fr 88px;gap:10px;align-items:center;font-size:13.5px}
+.hb .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .track{height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.hb .fill{height:100%;background:var(--steel)}
+.hb .fill.rust{background:var(--rust)}
+.hb .fill.soft{background:var(--steel-soft)}
+.hb .val{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.hb.me .lab{font-weight:700}
+.hb.me .fill{background:var(--rust)}
+
+.stack{display:flex;height:26px;border-radius:3px;overflow:hidden;margin:6px 0 10px}
+.stack span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;border-bottom-color:var(--rule-2)}
+td.r,th.r{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;font-weight:500;white-space:nowrap}
+.tag.up{background:var(--rust-soft);color:var(--rust)}
+.tag.down{background:var(--steel-soft);color:var(--steel)}
+
+.callout{border-left:3px solid var(--rust);padding:4px 0 4px 16px;color:var(--ink-2);max-width:72ch}
+.callout b{color:var(--ink)}
+
+.tasks{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule-2)}
+.task{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.task .no{font-family:var(--f-mono);font-size:22px;font-weight:500;color:var(--steel)}
+.task h3{font-size:17px;margin-bottom:6px}
+.task .when{font-size:12px;color:var(--rust);font-weight:500;letter-spacing:.04em}
+.task .why{font-size:14px;color:var(--ink-2)}
+.task ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:720px){
+  .task{grid-template-columns:36px minmax(0,1fr)}
+  .task .do{grid-column:2}
+  .hb{grid-template-columns:84px 1fr 76px}
+  .months .amt{display:none}
+  .masthead{padding:28px 18px}
+}
+.appendix{font-size:13.5px;color:var(--ink-2)}
+.appendix ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+/* 6개년 히트맵 */
+.heat td.c{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:12.5px;padding:8px 8px}
+.heat td.c[data-v]{background:color-mix(in srgb,var(--steel) calc(var(--p) * 1%),var(--sheet))}
+.heat td.c.dark{color:var(--sheet)}
+.heat td.c.zero{color:var(--muted)}
+.heat th.c{text-align:right}
+.heat td.lab{white-space:nowrap;font-weight:500}
+.heat tr.total td{border-top:1px solid var(--rule-2);font-weight:700}
+.delta{font-family:var(--f-mono);font-size:12.5px}
+.delta.neg{color:var(--rust)}
+.delta.pos{color:var(--ok)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini h3{font-size:15px}
+table.heat{table-layout:fixed}
+.heat th,.heat td.c{text-align:center !important}
+.heat th:not(.c){text-align:left !important}
+.heat th:first-child{width:110px}
+.mini p{font-size:14px;color:var(--ink-2)}
+.mini .big{font-family:var(--f-mono);font-size:26px;font-weight:700;letter-spacing:-.02em}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.task,.figures,.masthead,tr,.callout{break-inside:avoid}.sec-head,h2,h3{break-after:avoid}}
+
+.lv{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;font-weight:500;white-space:nowrap;vertical-align:1px}
+.lv.f{background:var(--steel-soft);color:var(--steel)}
+.lv.e{background:#e6efe9;color:var(--ok)}
+.lv.a{background:var(--rust-soft);color:var(--rust)}
+:root[data-theme="dark"] .lv.e{background:#1f3a2c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lv.e{background:#1f3a2c}}
+.src{font-size:12px;color:var(--muted)} .src a,.appendix a{color:var(--steel)}
+.sum{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sum li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15.5px}
+.sum li b{font-family:var(--f-mono);color:var(--steel)}
+.split2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:15px}
+.card .big{font-family:var(--f-mono);font-size:24px;font-weight:700;color:var(--rust);line-height:1.1}
+.card .why{font-size:13.5px;color:var(--ink-2)}
+.card .who{font-size:13px;border-top:1px solid var(--rule);padding-top:8px}
+.bar2{display:flex;height:12px;border-radius:2px;overflow:hidden;background:var(--rule)}
+.bar2 span{display:block;height:100%}
+.bm{background:var(--steel-soft)} .bc{background:var(--rust)}
+.yrrow{display:grid;grid-template-columns:96px 1fr 1fr 70px;gap:10px;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.yrrow .half{display:flex;align-items:center;height:16px}
+.yrrow .neg{justify-content:flex-end}
+.yrrow .half span{display:block;height:100%;border-radius:2px}
+.yrrow .v{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.yrhead{font-size:12px;color:var(--muted)}
+.yrhead span:nth-child(2){text-align:right}
+.yt td,.yt th{font-size:13.5px;vertical-align:top}
+.yt .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yt .src{display:block;font-size:11.5px;font-weight:400}
+.yt td.r,.yt th.r{font-family:var(--f-body);padding-left:6px;padding-right:6px}
+.yt td:last-child,.yt th:last-child{width:40%}
+.yt td:first-child{white-space:nowrap}
+.yt .n{color:var(--rust);font-weight:600}
+.yt .p{color:var(--steel);font-weight:600}
+.yt tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+.yt tr.part td{color:var(--muted)}
+.yt tr.grp td{font-size:12px;font-weight:600;color:var(--muted);background:var(--paper-2,#f6f6f4);padding-top:6px;padding-bottom:6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 14px}
+.how div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.how b{display:block;margin-bottom:2px}
+.pol td{font-size:13.5px}
+.pol td:first-child{font-weight:500}
+.pol .num{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:2px solid var(--steel)}
+.tl>div{padding:14px 14px 4px 0;border-right:1px solid var(--rule);padding-left:14px}
+.tl>div:last-child{border-right:0}
+.tl h3{font-size:14px;color:var(--steel)}
+.tl ul{margin:8px 0 0;padding-left:16px;font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+details{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:0 18px}
+details>summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:15px;list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:14px}
+details .inner{display:flex;flex-direction:column;gap:16px;padding-bottom:18px}
+.risk{display:grid;gap:8px;margin:0;padding-left:18px;font-size:14.5px}
+/* 가독성 */
+body{font-size:17px;line-height:1.8}
+.wrap{gap:80px}
+.masthead .lede{font-size:19px;line-height:1.75}
+.sum li{font-size:17.5px;line-height:1.75}
+.sec-head h2{font-size:27px;line-height:1.35}
+.sec-head p{font-size:17px}
+.panel{padding:28px 30px}
+.panel h3{font-size:20px;margin-bottom:10px}
+.fig .v{font-size:36px}
+.fig .k{font-size:15px}
+.fig .s{font-size:13.5px}
+table,.yt td,.yt th,.pol td{font-size:15.5px}
+th,.yt th{font-size:14px}
+th,td{padding:12px 12px}
+.yt .src,.pol .src,.src{font-size:14px}
+.how div{font-size:15.5px}
+.risk{font-size:17px;gap:14px;line-height:1.8}
+.tl h3{font-size:18px}
+.tl ul{font-size:16px;gap:9px}
+details>summary{font-size:17px}
+/* 가독성2 */
+mark,.hl{background:#fff176;color:#111 !important;padding:1px 4px;border-radius:3px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sum li{margin-bottom:4px}
+.key{background:#fffbe6;border-left:6px solid #f2c200;border-radius:6px;padding:20px 26px;font-size:20px;line-height:1.7;font-weight:500;margin:0 0 20px}
+.key b{font-weight:700}
+details.calc{background:transparent;border:1px dashed var(--rule-2);margin:0 0 18px}
+details.calc>summary{font-size:15px;font-weight:600;color:var(--ink-2)}
+</style>
+<style>
+@page{size:A4;margin:14mm 13mm 14mm}
+@media print{
+/* PDF 출력용: A4 세로, 밝은 테마 고정, 색 유지, 블록이 페이지 사이에서 잘리지 않게 */
+
+:root{--paper:#ffffff}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{padding:0 !important;font-size:16px;line-height:1.75}
+.wrap{max-width:none;gap:30px}
+.masthead{padding:22px 24px;gap:10px}
+.masthead h1{font-size:30px}
+.masthead .lede{font-size:16.5px;max-width:none}
+.figures{grid-template-columns:repeat(5,1fr)}
+.fig{padding:10px 10px}
+.fig .v{font-size:26px}
+.fig .v small{font-size:12px}
+.fig .k{font-size:13px}
+.fig .s{font-size:12px}
+.sec-head{max-width:none}
+.sec-head h2{font-size:22px}
+.panel{padding:18px 20px}
+.grid-2{grid-template-columns:1fr 1fr}
+.split{grid-template-columns:repeat(3,1fr)}
+table,.yt td,.yt th,.pol td{font-size:14.5px !important;min-width:0 !important}
+th,td{padding:8px 9px}
+.heat td.c{font-size:11px;padding:6px 5px}
+.task{grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:14px 0}
+.task h3{font-size:15px}
+.task ul,.task .why{font-size:12.5px}
+.panel,.task,.figures,.masthead,tr,.note,.sec-head,.callout{break-inside:avoid}
+.sec-head,h2,h3{break-after:avoid}
+a{color:inherit;text-decoration:none}
+td.r,th.r{white-space:nowrap}
+/* 칸 정렬: 숫자 열 폭을 고르게, 히트맵 가운데 정렬 */
+.heat th:first-child{width:92px}
+.heat th:nth-child(2):not(.c){width:150px}
+.panel > .tbl-wrap > table:not(.heat){table-layout:auto}
+.fig .s{white-space:nowrap}
+.mini h3{font-size:13.5px}
+.mini p{font-size:12.5px}
+.mini .big{font-size:22px}
+.longlist{display:none}
+.wrap{gap:40px}
+.sum li{font-size:16.5px}
+.panel h3{font-size:17px}
+.risk{font-size:15.5px;gap:10px}
+.yt .src,.pol .src,.src{font-size:13px}
+.tl h3{font-size:15px}
+.tl ul{font-size:15px}
+.key{font-size:16.5px;padding:14px 18px;break-inside:avoid}
+details.calc{display:none}
+
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <div class="eyebrow">단기 공략안 · 주식회사 크로바가구 · 코아스 공공조달 거래 제한 2026-10-17 ~ 2027-01-16</div>
+  <h1>코아스가 빠진 7주 동안 크로바 몫은 그대로였습니다. 남은 5주에 작년 기준 53억이 걸려 있습니다</h1>
+  <p class="lede">코아스는 조달청 입찰참가자격 제한으로 3개월간 공공 신규 계약을 하지 못합니다. 나라장터 납품요구를 보면 코아스 주문은 10월 19일 이후 없습니다. 코아스가 팔던 품목은 대부분 크로바도 팔고 있고, 같은 크기 상품의 크로바 계약가가 더 낮은 경우가 많습니다. 그런데 지금까지 빈자리는 아모스·듀오백·어넥스가 가져갔습니다.</p>
+  <ul class="sum">
+    <li><b>1</b><span><b style="font-family:inherit;color:inherit">무슨 일:</b> 코아스는 <mark>2026-10-17 ~ 2027-01-16</mark> 공공 신규 계약을 못 합니다(조달청 제재, 집행정지 기각).</span></li>
+    <li><b>2</b><span><b style="font-family:inherit;color:inherit">이미 놓친 곳:</b> 코아스와 2년 넘게 거래한 <mark>2,216곳</mark>이 올해 코아스에서 하나도 안 사고, 코아스에서 사던 품목 <mark>483억</mark>을 다른 업체에서 샀습니다. 크로바 몫은 1.4%.</span></li>
+    <li><b>3</b><span><b style="font-family:inherit;color:inherit">바꿀 수 있나:</b> 코아스 매출의 <mark>77%</mark>는 크기가 비슷한 크로바 상품이 있고, 대부분 크로바가 같거나 쌉니다.</span></li>
+    <li><b>4</b><span><b style="font-family:inherit;color:inherit">남은 5주:</b> 작년 12/9~1/16 코아스 <mark>52.7억 · 629곳</mark>. 10~20%를 가져오면 <mark>5~11억</mark>.</span></li>
+  </ul>
+  <div class="meta">
+    <span>실적: 나라장터 납품요구 전체(중복 제거), 2021-01-01~2026-12-08</span>
+    <span>등록 상품: 종합쇼핑몰 계약 상품 2026-12-05 기준</span>
+    <span>작성일 2026-12-09</span><span><a href="clover-koas-window.pdf" download="크로바가구_코아스공백_단기공략안.pdf">PDF 내려받기</a></span>
+  </div>
+</header>
+
+<div class="figures">
+  <div class="fig bad"><span class="k">코아스 매출</span><span class="v">240<small>억</small></span><span class="s">2024 425 → 2025 351 → 2026 (12/8까지)</span></div>
+  <div class="fig"><span class="k">남은 기간 작년 코아스 매출</span><span class="v">52.7<small>억</small></span><span class="s">12/9~1/16 · 629곳</span></div>
+  <div class="fig"><span class="k">크로바로 바꿀 수 있는 비중</span><span class="v">77<small>%</small></span><span class="s">크기까지 비슷한 크로바 상품이 있는 매출</span></div>
+  <div class="fig bad"><span class="k">10/17 이후 크로바 몫</span><span class="v">1.9<small>%</small></span><span class="s">코아스 고객 기관 · 작년 1.7%</span></div>
+</div>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">1 · 코아스 3개년</div><h2>코아스는 2024년 425억에서 올해 240억으로 줄었고, 파는 것은 사무·강의실 가구입니다</h2>
+  <p>2021년 693억에서 2026년 240억(12/8까지)이 됐습니다. 사무실·강의실 가구가 중심이고, 크로바의 강점인 학교 과학실 가구는 거의 없습니다. 고객은 공공기관·대학·지자체가 많고 지역은 서울·부산·경기·충남·대전 순입니다 <span class="lv f">확인</span>.</p></div>
+  <div class="key">코아스는 <mark>사무실 · 강의실 가구</mark>를 팝니다. 크로바에 없는 품목은 <mark>학생용책상 · 교실용걸상</mark>(19억)뿐입니다.</div>
+  <div class="panel"><div class="tbl-wrap"><table class="yt">
+    <thead><tr><th>코아스 품목 (억)</th><th class="r">2024</th><th class="r">2025</th><th class="r">2026*</th><th>크로바 대응 (2025-01~2026-10-16 코아스 매출 기준)</th></tr></thead>
+    <tbody>
+<tr><td>작업용의자</td><td class="r">58.0</td><td class="r">55.0</td><td class="r">43.7</td><td>97.4억 중 94.0억에서 같거나 쌈</td></tr>
+<tr><td>책상</td><td class="r">42.7</td><td class="r">46.2</td><td class="r">31.2</td><td>61.4억 중 52.3억에서 같거나 쌈</td></tr>
+<tr><td>사무실칸막이</td><td class="r">44.5</td><td class="r">42.1</td><td class="r">29.7</td><td>65.5억 중 52.6억에서 같거나 쌈</td></tr>
+<tr><td>수강용탁자</td><td class="r">35.2</td><td class="r">28.7</td><td class="r">17.4</td><td>40.0억 중 29.1억에서 같거나 쌈</td></tr>
+<tr><td>회의용탁자</td><td class="r">29.2</td><td class="r">23.9</td><td class="r">16.7</td><td>22.0억 중 16.6억에서 같거나 쌈</td></tr>
+<tr><td>접이식의자</td><td class="r">28.2</td><td class="r">23.2</td><td class="r">18.1</td><td>41.3억 중 40.1억에서 같거나 쌈</td></tr>
+<tr><td>소파</td><td class="r">24.7</td><td class="r">18.4</td><td class="r">10.9</td><td>16.7억 중 9.4억에서 같거나 쌈</td></tr>
+<tr><td>캐비닛</td><td class="r">21.8</td><td class="r">19.1</td><td class="r">11.2</td><td>27.4억 중 26.6억에서 같거나 쌈</td></tr>
+<tr><td>책장</td><td class="r">21.7</td><td class="r">16.0</td><td class="r">14.7</td><td>25.1억 중 11.9억에서 같거나 쌈</td></tr>
+<tr><td>사물함</td><td class="r">16.4</td><td class="r">10.0</td><td class="r">7.2</td><td>등록 (크기 비교 범위 밖)</td></tr>
+<tr><td>이동형파일서랍</td><td class="r">14.1</td><td class="r">11.7</td><td class="r">8.3</td><td>16.6억 중 14.9억에서 같거나 쌈</td></tr>
+<tr><td>학생용책상 · 교실용걸상</td><td class="r">29.9</td><td class="r">13.1</td><td class="r">6.0</td><td><b>크로바에 없음</b></td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin:10px 0 0">* 2026은 12/8까지. '크기 비슷' = 같은 품목에서 가로·깊이·높이가 각각 50mm(또는 5%) 안. '같거나 쌈' = 크로바 계약가 ≤ 코아스 실제 납품 단가. 크로바에 없는 품목은 학생용책상·교실용걸상(19억)뿐입니다.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">2 · 지난 7주</div><h2>코아스가 빠진 자리는 듀오백·어넥스·아모스가 가져갔습니다</h2>
+  <p>2025년 이후 코아스에서 산 기관 4,782곳이 10/17~12/8에 산 가구를 작년 같은 기간과 비교했습니다. 작년 코아스 몫 54.1억(8.1%)이 사라졌고, 크로바 몫은 1.7%에서 1.9%로 0.2%p 올랐을 뿐입니다 <span class="lv f">확인</span>.</p></div>
+  <div class="key">코아스 몫 54억이 사라졌는데 크로바 몫은 <mark>1.7% → 1.9%</mark>. 빈자리는 <mark>듀오백 · 어넥스 · 아모스</mark>가 가져갔습니다.</div>
+  <div class="panel"><div class="tbl-wrap"><table class="yt">
+    <thead><tr><th>품목 (10/17~12/8, 억)</th><th class="r">코아스 고객 구매 작년 → 올해</th><th class="r">작년 코아스</th><th class="r">크로바 작년 → 올해</th><th>올해 늘어난 업체</th></tr></thead>
+    <tbody>
+<tr><td>작업용의자</td><td class="r">90.9 → 93.4</td><td class="r">9.8</td><td class="r">1.4 → 1.0</td><td>듀오백 +5.4 · 어넥스 +5.2 · 동연디자인 +2.6</td></tr>
+<tr><td>사무실칸막이</td><td class="r">53.2 → 44.4</td><td class="r">8.2</td><td class="r">0.5 → 0.1</td><td>아모스 +3.1 · 서울경인금속가구조합 +1.2</td></tr>
+<tr><td>책상</td><td class="r">40.4 → 38.7</td><td class="r">5.4</td><td class="r">1.4 → 0.6</td><td>아모스 +2.6 · 더사가 +1.4 · 티머스 +1.0</td></tr>
+<tr><td>접이식의자</td><td class="r">55.1 → 47.3</td><td class="r">4.7</td><td class="r">0.4 → 0.3</td><td>어넥스 +6.2 · 기영포맥스 +1.3 · 엘카퍼니처 +1.3</td></tr>
+<tr><td>수강용탁자</td><td class="r">38.6 → 29.6</td><td class="r">4.6</td><td class="r">0.3 → 0.3</td><td>다우퍼니처 +1.3 · 기영포맥스 +1.1</td></tr>
+<tr><td>회의용탁자</td><td class="r">28.7 → 24.2</td><td class="r">4.0</td><td class="r">1.0 → 1.2</td><td>포머스 +0.7 · 앤우드 +0.5</td></tr>
+<tr><td>캐비닛</td><td class="r">36.2 → 34.1</td><td class="r">3.0</td><td class="r">0.7 → 0.7</td><td>아모스 +1.6 · 디에스퍼니처 +0.7</td></tr>
+<tr><td>책장</td><td class="r">26.6 → 21.3</td><td class="r">2.2</td><td class="r">0.6 → 0.6</td><td>베스툴 +2.8 · 대우가구 +0.8</td></tr>
+    </tbody></table></div>
+  <ul class="risk" style="margin-top:10px">
+    <li>작업용의자는 듀오백·어넥스, 접이식의자는 어넥스(+6.2억, 코아스가 팔던 4.7억보다 많음), 칸막이·책상·캐비닛은 아모스가 가져갔습니다. 한 업체가 빈자리를 거의 다 가져간 품목도 있습니다.</li>
+    <li>크로바는 같은 고객에게 의자·칸막이·책상을 오히려 덜 팔았습니다. 기다리기만 해서는 빈자리가 오지 않습니다.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">3 · 코아스가 올해 놓친 단골</div><h2>코아스와 2년 넘게 거래한 2,216곳이 올해 코아스에서 하나도 사지 않았습니다</h2>
+  <p>2021~2025년 중 2년 이상 코아스에서 산 기관 4,907곳을 봤습니다. 그중 2,216곳은 올해 코아스에서 한 건도 사지 않고, 코아스에서 사던 품목을 다른 업체에서 483억 원어치 샀습니다 <span class="lv f">확인</span>. 코아스가 영업을 제대로 했다면 받을 수 있었던 곳이고, 크로바가 공략할 곳입니다.</p></div>
+  <div class="key"><mark>380억은 제재 전(1/1~10/16)에 이미 떠난 금액</mark>입니다. 제재와 상관없이 코아스가 놓친 곳입니다. 이 자리를 크로바는 <mark>1.4%(6.7억)</mark>만 가져갔습니다.</div>
+  <div class="figures">
+    <div class="fig bad"><span class="k">코아스가 놓친 단골</span><span class="v">2,216<small>곳</small></span><span class="s">올해 다른 업체에서 483억</span></div>
+    <div class="fig"><span class="k">그중 4~5년 단골</span><span class="v">467<small>곳</small></span><span class="s">229억</span></div>
+    <div class="fig"><span class="k">그중 이미 크로바 고객</span><span class="v">451<small>곳</small></span><span class="s">158억 · 가장 쉬운 곳</span></div>
+    <div class="fig"><span class="k">크로바도 파는 품목</span><span class="v">96<small>%</small></span><span class="s">483억 중 464억</span></div>
+  </div>
+  <div class="panel">
+    <h3>누가 가져갔고, 무엇을 샀나</h3>
+    <ul class="risk">
+      <li><b>가져간 업체:</b> 아모스 48.6억(10%) · 베스툴 20.9억 · 위노스 18.5억 · 동연디자인 16.7억 · 우드메탈 12.1억 · 뷰로맥스 11.3억 · 포머스 11.1억 · <mark>크로바 6.7억(1.4%)</mark>. 한 업체가 독차지하지 않고 흩어졌습니다.</li>
+      <li><b>품목:</b> 작업용의자 115.6억 · 책상 46.9억 · 칸막이 43.0억 · 캐비닛 40.3억 · 접이식의자 38.2억 · 사물함 29.9억 · 회의용탁자 29.3억 · 수강용탁자 28.7억.</li>
+      <li><b>기관:</b> 교육기관 1,403곳 124.6억 · 지방정부 195곳 124.5억 · 국가기관 246곳 95.6억 · 대학 등 202곳 62.8억 · 준정부기관 45곳 27.7억 · 공기업 25곳 21.6억.</li>
+      <li><b>지역:</b> 경기 392곳 71.2억 · 서울 232곳 57.7억 · 부산 184곳 55.7억 · 경남 182곳 48.0억 · 경북 135곳 32.5억 · 대전 85곳 30.1억.</li>
+      <li><b>그 밖에:</b> 올해 코아스에서도 샀지만 같은 품목을 다른 업체에서 더 많이 산 기관이 869곳(다른 업체 872억, 코아스 99억)입니다. 큰 기관이 여러 업체에서 나눠 사는 경우가 많아 명단에만 넣었습니다.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>코아스가 놓친 단골 상위 (올해 코아스 구매 0)</h3>
+    <div class="tbl-wrap"><table class="yt">
+      <thead><tr><th>기관</th><th>종류 · 지역</th><th class="r">코아스 거래</th><th class="r">올해 다른 업체</th><th>가져간 업체</th><th>품목</th><th>많이 사는 달</th><th></th></tr></thead>
+      <tbody>
+<tr><td>해군군수사령부</td><td>국가기관 · 경남</td><td class="r">5년</td><td class="r"><b>12.0억</b></td><td>트윈스 · 더사가</td><td>작업용의자 · 책상</td><td>11월 · 3월</td><td></td></tr>
+<tr><td>한국주택금융공사</td><td>준정부기관 · 부산</td><td class="r">5년</td><td class="r"><b>10.1억</b></td><td>아모스 · 더사가</td><td>책상 · 칸막이</td><td>11월 · 3월</td><td>크로바 고객</td></tr>
+<tr><td>경기대학교</td><td>사립대 · 경기</td><td class="r">3년</td><td class="r"><b>9.1억</b></td><td>아모스 · 어넥스</td><td>수강용탁자 · 접이식의자</td><td>1월 · 2월</td><td></td></tr>
+<tr><td>부산 기장군</td><td>지방정부 · 부산</td><td class="r">5년</td><td class="r"><b>8.5억</b></td><td>기영포맥스 · 제이퍼스</td><td>수강용탁자 · 작업용의자</td><td>1월 · 2월</td><td>크로바 고객</td></tr>
+<tr><td>국가과학기술연구회</td><td>기타기관 · 세종</td><td class="r">3년</td><td class="r"><b>7.7억</b></td><td>아모스 · 뷰로맥스</td><td>칸막이 · 책상</td><td>4월 · 10월</td><td></td></tr>
+<tr><td>공군교육사령부</td><td>국가기관 · 경남</td><td class="r">4년</td><td class="r"><b>7.1억</b></td><td>앤우드 · 아모스</td><td>책상 · 작업용의자</td><td>4월 · 5월</td><td>크로바 고객</td></tr>
+<tr><td>한국수력원자력</td><td>공기업 · 경북</td><td class="r">5년</td><td class="r"><b>6.8억</b></td><td>동연디자인 · 다우퍼니처</td><td>작업용의자 · 파일서랍</td><td>9월 · 3월</td><td>크로바 고객</td></tr>
+<tr><td>여수교육지원청</td><td>교육기관 · 전남</td><td class="r">5년</td><td class="r"><b>6.1억</b></td><td>금강교구 · 오넥트</td><td>캐비닛 · 학생용책상</td><td>7월 · 2월</td><td></td></tr>
+<tr><td>한국원자력연구원</td><td>기타기관 · 대전</td><td class="r">5년</td><td class="r"><b>5.6억</b></td><td>베스툴 · 뷰로맥스</td><td>칸막이 · 책상</td><td>6월 · 4월</td><td>크로바 고객</td></tr>
+<tr><td>국립한밭대학교</td><td>국립대 · 대전</td><td class="r">5년</td><td class="r"><b>5.1억</b></td><td>비오비 · 포머스</td><td>라운지의자 · 소파</td><td>1월 · 12월</td><td></td></tr>
+<tr><td>전북 전주시</td><td>지방정부 · 전북</td><td class="r">5년</td><td class="r"><b>4.9억</b></td><td>태광기업 · 오피체</td><td>캐비닛 · 접이식의자</td><td>1월 · 11월</td><td></td></tr>
+<tr><td>전남대 산학협력단</td><td>국립대 · 광주</td><td class="r">5년</td><td class="r"><b>4.6억</b></td><td>위노스 · 애니체</td><td>컴퓨터책상 · 작업용의자</td><td>5월 · 8월</td><td>크로바 고객</td></tr>
+<tr><td>부산광역시</td><td>지방정부 · 부산</td><td class="r">4년</td><td class="r"><b>4.5억</b></td><td>하나미산업 · 예스퍼니처</td><td>칸막이 · 접이식의자</td><td>2월 · 3월</td><td></td></tr>
+<tr><td>한국전력공사 서울본부</td><td>공기업 · 서울</td><td class="r">2년</td><td class="r"><b>4.5억</b></td><td>우드메탈 · 아모스</td><td>캐비닛 · 칸막이</td><td>12월 · 2월</td><td></td></tr>
+      </tbody></table></div>
+    <p class="src" style="margin:10px 0 0">'코아스 거래' = 2021~2025년 중 코아스에서 산 해 수. '많이 사는 달' = 그 기관이 코아스에서 많이 산 달. 전체 명단(①② 3,085곳)은 별도 파일(koas-lost-2026.csv)에 있습니다.</p>
+  </div>
+  <div class="panel">
+    <h3>할 일</h3>
+    <ul class="risk">
+      <li><mark>이미 크로바 고객인 451곳(158억)</mark>부터: 크로바에서 사는 품목 외에 코아스에서 사던 의자·책상·칸막이·캐비닛을 함께 견적합니다.</li>
+      <li><mark>4~5년 단골 467곳(229억)</mark>: 해마다 사는 곳이라 '많이 사는 달' 두 달 전에 찾아갑니다. 군수사령부·공기업·연구원은 큰 건이라 담당자를 따로 둡니다.</li>
+      <li>코아스가 1/17에 돌아와도, 이 기관들은 이미 코아스를 떠난 곳입니다. 공략 기간을 제재 기간에 묶지 말고 2027년 내내 이어갑니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">4 · 무엇으로</div><h2>코아스 대표 상품마다 크기가 비슷한 크로바 상품이 있고, 대부분 더 쌉니다</h2>
+  <p>2025년 이후 코아스에서 가장 많이 팔린 상품과 크기가 가장 비슷한 크로바 등록 상품(같은 품목, 크기 차 50mm 안 중 가장 싼 것)을 맞댔습니다 <span class="lv f">확인</span>. 소재·기능·디자인은 다를 수 있어, 견적 전에 사양을 확인해야 합니다.</p></div>
+  <div class="key">코아스 대표 상품 10개 중 <mark>9개는 크로바가 같거나 더 쌉니다</mark>. 책장 6단만 크로바가 두 배 비쌉니다.</div>
+  <div class="panel"><div class="tbl-wrap"><table class="yt">
+    <thead><tr><th>코아스 상품</th><th class="r">매출</th><th class="r">산 기관</th><th class="r">코아스 실제 단가</th><th>크로바 대응 상품</th><th class="r">크로바 계약가</th></tr></thead>
+    <tbody>
+<tr><td>작업용의자 PTCT3205U<br><span class="src">610×605×1135~1210mm</span></td><td class="r">15.2억</td><td class="r">131</td><td class="r">331천</td><td>CLTSC11KAL<br><span class="src">630×592×1205mm</span></td><td class="r"><b>190천</b></td></tr>
+<tr><td>작업용의자 TCT320LF<br><span class="src">610×605×1135~1210mm</span></td><td class="r">11.5억</td><td class="r">510</td><td class="r">330천</td><td>CLTSC11KAL<br><span class="src">630×592×1205mm</span></td><td class="r"><b>190천</b></td></tr>
+<tr><td>접이식의자 FCD32140<br><span class="src">604×574×880mm</span></td><td class="r">12.7억</td><td class="r">218</td><td class="r">214천</td><td>CHTH121Y<br><span class="src">610×580×840mm</span></td><td class="r"><b>134천</b></td></tr>
+<tr><td>수강용탁자 CT1015ES (2인)<br><span class="src">1500×550×723mm</span></td><td class="r">10.5억</td><td class="r">136</td><td class="r">399천</td><td>LTS1552D<br><span class="src">1500×525×730mm</span></td><td class="r"><b>320천</b></td></tr>
+<tr><td>사무실칸막이 PNBK2R0811<br><span class="src">800×60×1143mm</span></td><td class="r">7.0억</td><td class="r">55</td><td class="r">251천</td><td>OPB8012<br><span class="src">800×60×1190mm</span></td><td class="r"><b>230천</b></td></tr>
+<tr><td>책상 DDV1608<br><span class="src">1600×800×738mm</span></td><td class="r">6.6억</td><td class="r">194</td><td class="r">387천</td><td>DAR1680<br><span class="src">1600×800×720mm</span></td><td class="r"><b>190천</b></td></tr>
+<tr><td>사무실칸막이 PN250811<br><span class="src">800×59×1165mm</span></td><td class="r">6.2억</td><td class="r">230</td><td class="r">242천</td><td>OPB8012<br><span class="src">800×60×1190mm</span></td><td class="r"><b>230천</b></td></tr>
+<tr><td>사무실칸막이 PN251211<br><span class="src">1200×59×1165mm</span></td><td class="r">4.8억</td><td class="r">166</td><td class="r">315천</td><td>OPB1212<br><span class="src">1200×60×1190mm</span></td><td class="r"><b>250천</b></td></tr>
+<tr><td>이동형파일서랍 MFN24030I (3단)<br><span class="src">391×526×670mm</span></td><td class="r">4.7억</td><td class="r">188</td><td class="r">236천</td><td>ELMF2L<br><span class="src">403×575×626mm</span></td><td class="r"><b>160천</b></td></tr>
+<tr><td>책장 LBSR956DA (6단)<br><span class="src">949×560×2163mm</span></td><td class="r">4.1억</td><td class="r">33</td><td class="r">492천</td><td>BSK1062S<br><span class="src">911×510×2115mm</span></td><td class="r"><b class="neg">1007천</b></td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin:10px 0 0">책장 6단(마지막 줄)은 크로바가 두 배 비쌉니다. 이 품목은 제안에서 빼거나 다른 규격으로 냅니다.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">5 · 누구에게</div><h2>작년 12/9~1/16에 코아스에서 산 629곳이 이번 공략 대상입니다</h2>
+  <p>작년 이 기간 코아스 매출은 52.7억입니다. 교육기관 14.0억, 지방정부 8.5억, 대학 등 기타기관 8.5억, 국가기관 7.8억, 준정부기관 6.5억입니다. 품목은 작업용의자 9.0 · 칸막이 7.3 · 책상 6.2 · 수강용탁자 3.8 · 접이식의자 3.8억 순입니다. 629곳 중 144곳(14.5억)은 이미 크로바 고객이고, 19곳은 5천만 원 넘게 샀습니다 <span class="lv f">확인</span>. 연말 예산 집행이 몰리는 시기라, 기관들은 해마다 비슷한 때에 삽니다.</p></div>
+  <div class="key">먼저 <mark>크로바 고객 144곳(14.5억)</mark>과 <mark>5천만 원 넘게 산 19곳</mark>. 작년 12월이 코아스 매출이 가장 큰 달(45억)이었습니다.</div>
+  <div class="panel"><div class="tbl-wrap"><table class="yt">
+    <thead><tr><th>작년 12/9~1/16 코아스 구매 상위</th><th>종류 · 지역</th><th class="r">코아스 구매</th><th>품목</th><th></th></tr></thead>
+    <tbody>
+<tr><td>기술보증기금</td><td>준정부기관 · 부산</td><td class="r">3.54억</td><td>칸막이 · 작업용의자</td><td></td></tr>
+<tr><td>한국자산관리공사</td><td>준정부기관 · 부산</td><td class="r">1.41억</td><td>칸막이 · 접이식의자</td><td>크로바 고객</td></tr>
+<tr><td>한국토지주택공사</td><td>공기업 · 경남</td><td class="r">1.13억</td><td>칸막이 · 캐비닛</td><td></td></tr>
+<tr><td>울산대학교</td><td>사립대 · 울산</td><td class="r">1.03억</td><td>책상 · 캐비닛</td><td></td></tr>
+<tr><td>충청북도 자치연수원</td><td>지방정부 · 충북</td><td class="r">0.91억</td><td>작업용의자 · 회의용탁자</td><td>크로바 고객</td></tr>
+<tr><td>전남 보성군</td><td>지방정부 · 전남</td><td class="r">0.90억</td><td>책상 · 작업용의자</td><td></td></tr>
+<tr><td>경남 창원시</td><td>지방정부 · 경남</td><td class="r">0.70억</td><td>소파 · 책상</td><td>크로바 고객</td></tr>
+<tr><td>포항 달전초등학교</td><td>교육기관 · 경북</td><td class="r">0.68억</td><td>책장 · 회의용탁자</td><td></td></tr>
+<tr><td>부산대학교 산학협력단</td><td>국립대 · 부산</td><td class="r">0.68억</td><td>책상 · 작업용의자</td><td>크로바 고객</td></tr>
+<tr><td>코레일유통</td><td>기타공공기관 · 서울</td><td class="r">0.65억</td><td>접이식의자 · 작업용의자</td><td></td></tr>
+<tr><td>울산대학교 산학협력단</td><td>사립대 · 울산</td><td class="r">0.63억</td><td>작업용의자 · 접이식의자</td><td>크로바 고객</td></tr>
+<tr><td>한수원 한울원자력본부</td><td>공기업 · 경북</td><td class="r">0.62억</td><td>칸막이 · 캐비닛</td><td>크로바 고객</td></tr>
+<tr><td>서울특별시</td><td>지방정부 · 서울</td><td class="r">0.62억</td><td>칸막이 · 라운지용의자</td><td>크로바 고객</td></tr>
+<tr><td>전남 순천시</td><td>지방정부 · 전남</td><td class="r">0.60억</td><td>접이식의자 · 작업용의자</td><td></td></tr>
+<tr><td>가톨릭상지대 산학협력단</td><td>사립대 · 경북</td><td class="r">0.58억</td><td>수강용탁자 · 작업용의자</td><td></td></tr>
+<tr><td>부산대학교</td><td>국립대 · 부산</td><td class="r">0.52억</td><td>책상 · 수강용탁자</td><td>크로바 고객</td></tr>
+<tr><td>충청남도</td><td>지방정부 · 충남</td><td class="r">0.52억</td><td>작업용의자 · 파일서랍</td><td>크로바 고객</td></tr>
+<tr><td>동의대 산학협력단</td><td>사립대 · 부산</td><td class="r">0.51억</td><td>접이식의자 · 수강용탁자</td><td></td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin:10px 0 0">629곳 전체와 품목별 금액은 별도 파일(koas-window-targets.csv)에 있습니다. 2025년 이후 코아스 고객 4,782곳 명단(koas-customers.csv)도 함께 정리했습니다.</p></div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">6 · 얼마나</div><h2>남은 기간에 10~20%를 가져오면 5~11억, 그 고객을 지키면 해마다 이어집니다</h2></div>
+  <div class="panel"><div class="tbl-wrap"><table class="yt">
+    <thead><tr><th>가정</th><th class="r">기준 금액</th><th class="r">가져오는 비율</th><th class="r">기대 매출</th></tr></thead>
+    <tbody>
+      <tr><td>크로바 고객 144곳만</td><td class="r">14.5억</td><td class="r">30%</td><td class="r"><b>4.4억</b></td></tr>
+      <tr><td>629곳 전체 · 보수적</td><td class="r">52.7억</td><td class="r">10%</td><td class="r"><b>5.3억</b></td></tr>
+      <tr><td>629곳 전체 · 적극적</td><td class="r">52.7억</td><td class="r">20%</td><td class="r"><b>10.5억</b></td></tr>
+      <tr><td>참고: 바꾼 고객이 1년 동안 남을 때</td><td class="r">연 약 330억</td><td class="r">1~3%</td><td class="r">3~10억</td></tr>
+    </tbody></table></div>
+  <ul class="risk" style="margin-top:10px">
+    <li>비율은 가정입니다 <span class="lv a">가정</span>. 지난 7주에 어넥스는 코아스 고객의 접이식의자에서 코아스가 팔던 금액보다 많이 늘렸고, 듀오백은 작업용의자에서 5.4억을 늘렸습니다. 한 품목에 집중하면 20%도 가능한 수준입니다.</li>
+    <li>'1년' 줄은 코아스 고객 4,782곳의 2025-01~2026-10-16 구매(590억)를 연으로 환산한 값입니다 <span class="lv e">추정</span>. 1/17부터 코아스가 돌아오므로, 이번에 바꾼 기관을 다음 구매까지 지키는 것이 핵심입니다.</li>
+    <li>코아스의 다수공급자계약도 다른 업체처럼 12/31에 끝나는지, 제한 기간 중 재계약이 가능한지는 확인하지 못했습니다. 재계약이 늦어지면 빈자리가 1월 16일 뒤까지 이어질 수 있습니다 <span class="lv e">추정</span>.</li>
+  </ul></div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="eyebrow">7 · 할 일</div><h2>이번 주부터 1월 16일까지</h2></div>
+  <div class="tl">
+    <div><h3>이번 주 (12/9~12/13)</h3><ul>
+      <li><mark>코아스가 놓친 단골 2,216곳</mark>과 남은 기간 대상 629곳을 합쳐 담당자별로 나눕니다(겹치는 곳 우선)</li>
+      <li>629곳 명단을 담당자별로 나눕니다. 크로바 고객 144곳과 5천만 원 넘게 산 19곳 먼저</li>
+      <li>3장 대표 상품 맞대기 표로 '코아스 대체 견적서' 양식을 만듭니다(같은 크기, 크로바 계약가, 납기)</li>
+      <li>작업용의자·칸막이·책상·접이식의자·수강용탁자 재고와 1월 납기 확인</li>
+    </ul></div>
+    <div><h3>12월 셋째~넷째 주</h3><ul>
+      <li>연말 예산 집행 기관(지방정부·공기업·대학)에 전화와 방문. 작년 12월이 코아스 매출 45억으로 가장 큰 달</li>
+      <li>크로바 고객 기관은 지금 사는 품목 외에 코아스에서 사던 품목까지 한 번에 견적</li>
+    </ul></div>
+    <div><h3>1월 1일~16일</h3><ul>
+      <li>새해 예산 첫 집행. 작년 1월 코아스 19.4억(학교 수납·책상 포함)</li>
+      <li>새로 산 기관은 납품 후 바로 다음 구매 계획을 물어 고객으로 남깁니다</li>
+    </ul></div>
+    <div><h3>1월 17일 이후</h3><ul>
+      <li>코아스가 돌아와도 크로바로 바꾼 기관 명단을 따로 관리하고, 2027 전략 보고서의 일정(5천만 원 넘는 주문 대응, 같은 시기 함께 견적)으로 이어갑니다</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <details><summary>근거와 출처</summary><div class="inner appendix"><ol>
+    <li>제재 내용: <a href="https://www.cbci.co.kr/news/articleView.html?idxno=616452">CBC뉴스</a> · <a href="https://www.vegannews.co.kr/news/article.html?no=394030">비건뉴스</a> · <a href="https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=702179">디지털투데이</a> · <a href="https://www.newsfc.co.kr/news/articleView.html?idxno=81812">금융소비자뉴스(회사 입장)</a> · <a href="https://www.sentv.co.kr/article/view/sentv202610200134">서울경제TV</a></li>
+    <li>실적: 나라장터 납품요구 283만 건을 (납품요구번호, 품목 순번)별 마지막 변경 차수만 남겨 계산했습니다. 코아스 사업자 1178109929. 코아스 주문은 2026-10-19이 마지막입니다(10/17 이후 8줄, 0.0억).</li>
+    <li>'코아스 고객'은 2025-01-01~2026-10-16에 코아스에서 한 번이라도 산 기관입니다. '작년 같은 기간'은 2025-10-17~12-08입니다.</li>
+    <li>가격 비교는 크로바의 현재 계약가와 코아스의 실제 납품 단가(금액 ÷ 수량)입니다. 크로바도 실제 납품 때는 계약가보다 낮을 수 있습니다.</li>
+  </ol></div></details>
+</section>
+</div>
+
+</body>
+</html>
